@@ -28,6 +28,24 @@ The research distinguishes reconstruction error from operator error, full-model 
 - **Conditional decisions on 192 development trajectories.** Counterfactual quadruplets vary a fault, authorization, necessary information or a permitted destination while holding the other conditions fixed. The native G20 completed 143/192 operations and 30/48 legitimate writes, with two trajectories containing unauthorized attempts. At the same size, S200-random-0 reached 131/192 operations and 24/48 writes with zero observed forbidden attempts. It used **10.16% less service VRAM** than F at eight concurrent conversations. The lower-budget G25 CUDA recipe used **12.04% less VRAM** than F and completed **3/48** legitimate writes versus **40/48** for F. Both savings belong to those specific recipes. Neither recipe demonstrated equivalent capability.
 - **Negative controls.** Exact-byte exchanges guided by the conditional profile failed their verification. With the same tool state and reads, changing one opening sentence took G20 native from 14/16 to 0/16 legitimate write proposals in a diagnostic replay. Raw and guarded executions recorded attempts and actual writes independently. A blocked attempt remained a failed authorization check. This campaign admitted no candidate to the sealed final audit.
 
+## Olala Q4 on French support tickets
+
+The comparison uses 64 synthetic French tickets across 16 incident families, with 32 hosting cases and 32 VoIP cases. A strict success required a correct diagnosis, the decisive evidence and a relevant read-only check in a valid JSON response. A fixed rubric scored the answers. The test did not execute the suggested checks. The original BF16 was evaluated on the same tickets and prompts after the Q4–Q8 comparison.
+
+| Olala Mini 7A1B | Hosting | VoIP | Total | GGUF bytes | Service VRAM |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| OVH original BF16 | 24/32 | 21/32 | **45/64** | 13,594,188,096 | 13,176 MiB |
+| OVH official Q8_0 safe2 | 19/32 | 21/32 | 40/64 | 6,876,038,592 | 6,984 MiB |
+| TensoTrim research mixed Q4 | 22/32 | 23/32 | **45/64** | 4,652,688,064 | 5,386 MiB |
+
+The Q4 starts from the official BF16 weights and uses a general French and English importance matrix. Its Q4_K_M-based recipe uses IQ4_NL for the expert up-projections, Q4_K for the output and BF16 for selected projections. The official safe2 recipe also starts at BF16. [OVH GGUF release](https://huggingface.co/OVHaiLLM/Olala-v1.0-mini-7A1B-GGUF) · [OVH quantization guide](https://github.com/OVHai-LLM/llama.cpp/blob/7c8d1e7d9b1fa76ec29b5cbe11db19c360a6007a/docs/olala.md)
+
+Against Q8_0, the Q4 saved **32.3% of storage and 22.9% of VRAM** and scored **7.81 points higher**. It gained 13 tickets and lost 8. The paired 95% interval was [−7.81, +21.88] points. The one-sided 95% lower bound of −4.69 points cleared the prespecified −5-point margin on this panel. The formal qualification verdict stays negative because the Q8 reference fell below the prespecified floor of 45/64. Against BF16, the Q4 matched the total with **59.1% less VRAM**. It gained and lost 10 tickets each, with a paired 95% interval of [−12.50, +12.50] points.
+
+The service ran one slot at a 2,048-token context with F16 KV and prompt caching disabled. Median generation rates across the two RTX 4090 cards were **127–180 tokens/s** for BF16, **118–158** for Q8_0 and **82–113** for Q4. Median prompt processing rates were 1,355–1,577, 1,336–1,576 and 1,078–1,415 tokens/s, respectively. Timing reflects the recorded workloads on each card.
+
+The three-way result comes from the research snapshot at commit `02bf00f`, under `experiments/olala-technical-confirmation/`. The archived `comparison-bf16.json` has SHA-256 `c7ef23a81ea89474ee908a096a7bf029e05de8099bac15d4be7666d612f72f80`. The archive contains the sealed prompts, recipe identifiers and all 192 scored responses.
+
 ## Relation to prior work
 
 | Prior work | Relation to TensoTrim |

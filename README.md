@@ -14,6 +14,7 @@
 | --- | --- | --- |
 | **Tool use on Qwen3-14B** | **191/192 MCP tasks vs 180/192**, a gain of **5.73 points** (95% CI **[2.60, 9.38]**) | Same GGUF size and VRAM. Later tests on unknown tool families did not establish generalization. |
 | **Medical knowledge on Qwen3-14B** | **60.65% vs 51.25%** on 799 bilingual questions, a gain of **9.40 points** (95% CI **[6.90, 11.93]**) | Same GGUF size and VRAM. General capability criteria remained open. |
+| **Olala Mini 7A1B on French support tickets** | Mixed Q4 scores **45/64**, matching the original BF16 total and exceeding the official Q8_0's **40/64** on this panel. | **32.3% less storage and 22.9% less VRAM** than Q8_0. Generation was slower. [Method and uncertainty](docs/SCIENCE.md#olala-q4-on-french-support-tickets) |
 | **G20 targeted tool use on Qwen3-14B** | **198/240 vs 146/240** strict successes against native G20 | Same GGUF size. The targeted recipe used 158 MiB more VRAM and failed the authorization gate with 17 trajectories containing a forbidden proposal. |
 | **Universal Qwen3-1.7B Q8_0** | **17.2% lower KL on English C4** and **16.7% lower on French Wikipedia** | Same GGUF size and calibration effort as the local reference. Perplexity non-inferiority was not established. |
 | **MCP audit against fine-tuned xLAM-2-3B** | **64/64 vs 15/64** strict successes for Qwen3-14B F-agent | 6,082 vs 6,502 MiB of VRAM on RTX 4090. xLAM has faster prefill. |

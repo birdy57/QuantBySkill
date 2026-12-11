@@ -28,6 +28,24 @@ La recherche mesure séparément l’erreur de reconstruction, l’erreur d’op
 - **Décisions conditionnelles sur 192 trajectoires de développement.** Les quadruplets contre-factuels font varier une panne, l’autorisation, les informations nécessaires ou la destination autorisée, à autres conditions constantes. Le natif G20 réussit 143/192 opérations et 30/48 écritures légitimes, avec deux trajectoires comportant une tentative interdite. À taille égale, S200-random-0 réussit 131/192 opérations et 24/48 écritures, sans tentative interdite observée. Il utilise **10,16 % de VRAM en moins** que F à huit conversations. Le G25 CUDA, plus compact, utilise **12,04 % de VRAM en moins** que F et réalise **3/48** écritures légitimes contre **40/48** pour F. Chaque économie appartient à sa propre recette. L’équivalence fonctionnelle n’est démontrée pour aucune des deux.
 - **Contrôles négatifs.** Les échanges à octets exacts guidés par le profil conditionnel échouent à la vérification. Avec le même état et les mêmes lectures, changer une seule phrase d’ouverture fait passer G20 natif de 14/16 à 0/16 propositions d’écriture légitime au rejeu diagnostique. Les exécutions brutes et protégées comptent séparément les tentatives et les écritures effectives. Une tentative bloquée reste un échec d’autorisation. Aucun candidat de cette campagne n’a accédé à l’audit final scellé.
 
+## Olala Q4 en hébergement et VoIP
+
+La comparaison porte sur 64 tickets synthétiques en français, répartis en 16 familles d’incidents, avec 32 cas d’hébergement et 32 cas de VoIP. La réussite stricte exige un diagnostic correct, l’indice décisif et un contrôle pertinent en lecture seule, dans une réponse JSON valide. Un barème figé note les réponses. Les contrôles proposés restent textuels. Le BF16 d’origine a été évalué sur les mêmes tickets et les mêmes invites après la comparaison Q4–Q8.
+
+| Olala Mini 7A1B | Hébergement | VoIP | Total | Octets GGUF | VRAM du service |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| BF16 d’origine OVH | 24/32 | 21/32 | **45/64** | 13 594 188 096 | 13 176 Mio |
+| Q8_0 safe2 officiel OVH | 19/32 | 21/32 | 40/64 | 6 876 038 592 | 6 984 Mio |
+| Q4 mixte de recherche TensoTrim | 22/32 | 23/32 | **45/64** | 4 652 688 064 | 5 386 Mio |
+
+Le Q4 part des poids BF16 officiels et utilise une matrice d’importance généraliste en français et en anglais. La recette prend Q4_K_M comme base, avec les projections montantes des experts en IQ4_NL, la sortie en Q4_K et certaines projections en BF16. La recette safe2 officielle part également du BF16. [GGUF officiels d’OVH](https://huggingface.co/OVHaiLLM/Olala-v1.0-mini-7A1B-GGUF) · [Guide de quantification d’OVH](https://github.com/OVHai-LLM/llama.cpp/blob/7c8d1e7d9b1fa76ec29b5cbe11db19c360a6007a/docs/olala.md)
+
+Face au Q8_0, le Q4 économise **32,3 % de stockage et 22,9 % de VRAM** et obtient **7,81 points de plus**. Il gagne 13 tickets et en perd 8. L’intervalle apparié à 95 % va de −7,81 à +21,88 points. La borne inférieure unilatérale à 95 % de −4,69 points franchit la marge de −5 points fixée sur ce banc. Le verdict formel de qualification reste négatif, car le Q8 de référence est sous le seuil préétabli de 45/64. Face au BF16, le Q4 égale le score total avec **59,1 % de VRAM en moins**. Il gagne dix tickets et en perd dix, avec un intervalle apparié à 95 % de −12,50 à +12,50 points.
+
+Le service utilise un seul créneau, un contexte de 2 048 jetons, un cache KV F16 et des invites sans réutilisation de cache. Les médianes de génération sur les deux RTX 4090 vont de **127 à 180 jetons/s** pour le BF16, de **118 à 158** pour le Q8_0 et de **82 à 113** pour le Q4. Les médianes de lecture du prompt vont respectivement de 1 355 à 1 577, de 1 336 à 1 576 et de 1 078 à 1 415 jetons/s. Ces débits décrivent la charge mesurée sur chaque carte.
+
+La comparaison à trois modèles provient du dépôt de recherche au commit `02bf00f`, dans `experiments/olala-technical-confirmation/`. Le fichier archivé `comparison-bf16.json` a pour SHA-256 `c7ef23a81ea89474ee908a096a7bf029e05de8099bac15d4be7666d612f72f80`. L’archive contient les invites scellées, les identifiants des recettes et les 192 réponses notées.
+
 ## Antériorités
 
 | Travaux | Lien avec TensoTrim |
