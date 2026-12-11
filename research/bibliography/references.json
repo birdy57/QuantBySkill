@@ -1,0 +1,1822 @@
+{
+  "checked_on": "2026-12-05",
+  "records": [
+    {
+      "key": "eap_ig",
+      "title": "Have Faith in Faithfulness: Going Beyond Circuit Overlap When Finding Model Mechanisms",
+      "url": "https://arxiv.org/abs/2403.17806",
+      "code": "https://github.com/hannamw/EAP-IG/tree/e24bafd3d22af2c59ac5a83e0a6581b89b5c05dd",
+      "license": "MIT",
+      "reading": "Fidélité interventionnelle, recouvrement et gradients intégrés",
+      "report": "research/decisions/010-cartographie-differentielle.md"
+    },
+    {
+      "key": "linguistic_arithmetic_circuits",
+      "title": "Are Linguistic and Arithmetic Circuits Dissociated in LLMs?",
+      "url": "https://aclanthology.org/2026.aacl-long.8/",
+      "reading": "Transfert causal entre tâches et protocole d'activation patching",
+      "report": "research/decisions/010-cartographie-differentielle.md"
+    },
+    {
+      "key": "tacq",
+      "title": "Task-Circuit Quantization: Leveraging Knowledge Localization and Interpretability for Compression",
+      "url": "https://arxiv.org/abs/2504.07389v2",
+      "revision": "v2",
+      "reading": "Méthode, expériences, ablations, quantification masquée et annexes de calibration",
+      "report": "research/decisions/009-preservation-competences.md"
+    },
+    {
+      "key": "taq",
+      "calibration_audit": "research/audit/2026-12-10-matrice-contributions.md",
+      "title": "You Had One Job: Per-Task Quantization Using LLMs' Hidden Representations",
+      "url": "https://arxiv.org/abs/2511.06516v4",
+      "revision": "v4",
+      "reading": "TAQ-IS, TAQ-KL, TAQ-O, calibration et validation native; lien du code renvoyant HTTP 410",
+      "report": "research/decisions/009-preservation-competences.md"
+    },
+    {
+      "key": "gtaq",
+      "title": "Gradient Enhancement Task Aware Post-training Quantization",
+      "url": "https://ijcai.org/proceedings/2026/176",
+      "doi": "10.24963/ijcai.2026/176",
+      "reading": "Dérivation de la sensibilité, fusion gradient-activation et optimisation d'échelle; lien de code inaccessible",
+      "report": "research/decisions/009-preservation-competences.md"
+    },
+    {
+      "key": "tasa",
+      "calibration_audit": "research/audit/2026-12-10-matrice-contributions.md",
+      "title": "Beyond Activation Alignment: The Alignment-Diversity Tradeoff in Task-Aware LLM Quantization",
+      "url": "https://arxiv.org/abs/2607.00908v1",
+      "revision": "v1",
+      "reading": "Proxy de trace, sensibilité multidimensionnelle, allocation intra-couche, limites et stabilité des graines",
+      "report": "research/decisions/009-preservation-competences.md"
+    },
+    {
+      "key": "circuittier",
+      "title": "Multi-Signal Interpretability Identifies Task-Critical Circuits for Efficient Model Compression",
+      "url": "https://aclanthology.org/2026.findings-aacl.8/",
+      "reading": "Groupe de neurones, contrôles aléatoires et séparation du bénéfice du layout",
+      "report": "research/decisions/009-preservation-competences.md"
+    },
+    {
+      "key": "bfcl_v4",
+      "title": "Berkeley Function Calling Leaderboard v4",
+      "url": "https://github.com/ShishirPatil/gorilla/tree/6ea57973c7a6097fd7c5915698c54c17c5b1b6c8/berkeley-function-call-leaderboard",
+      "revision": "6ea57973c7a6097fd7c5915698c54c17c5b1b6c8",
+      "license": "Apache-2.0",
+      "reading": "Fiche des données, schémas de fonctions et réponses admises du lot Python simple",
+      "report": "research/benchmarks/2026-12-10-competences-qwen3.md"
+    },
+    {
+      "key": "qwen3_1_7b_release",
+      "title": "Qwen3-1.7B, checkpoint post-entraîné",
+      "url": "https://huggingface.co/Qwen/Qwen3-1.7B/tree/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "license": "Apache-2.0",
+      "reading": "Fiche, configuration et contrôle de l’égalité binaire de la sortie et des embeddings au BF16",
+      "report": "research/benchmarks/2026-12-10-qwen3-1.7b-universel.md"
+    },
+    {
+      "key": "qwen3_1_7b_official_gguf",
+      "title": "Qwen3-1.7B-GGUF, comparateur officiel Q8_0",
+      "url": "https://huggingface.co/Qwen/Qwen3-1.7B-GGUF/blob/90862c4b9d2787eaed51d12237eafdfe7c5f6077/Qwen3-1.7B-Q8_0.gguf",
+      "revision": "90862c4b9d2787eaed51d12237eafdfe7c5f6077",
+      "license": "Apache-2.0",
+      "reading": "Fiche, inventaire GGUF et comparaison des tenseurs non quantifiés avec le BF16 publié",
+      "report": "research/benchmarks/2026-12-10-qwen3-1.7b-universel.md"
+    },
+    {
+      "key": "mediqal",
+      "title": "MediQAl: A French Medical Question Answering Dataset for Knowledge and Reasoning Evaluation",
+      "url": "https://www.nature.com/articles/s41597-026-06680-y",
+      "revision": "5af34948a74c7b8807c476204a21149ffb00ea2c",
+      "license": "CC-BY-4.0",
+      "reading": "Description des tâches MCQU, MCQM et OEQ et vérification des partitions",
+      "report": "research/benchmarks/2026-12-10-olala-compression-medicale.md"
+    },
+    {
+      "key": "medexpqa",
+      "title": "MedExpQA: Multilingual Benchmarking of Large Language Models for Medical Question Answering",
+      "url": "https://arxiv.org/abs/2404.05590",
+      "revision": "78b57699763e00e38acd550f28de24d8a65f1643",
+      "license": "CC-BY-4.0",
+      "reading": "Notice, fiche et appariement des identifiants français et anglais",
+      "report": "research/benchmarks/2026-12-10-olala-compression-medicale.md"
+    },
+    {
+      "key": "medmcqa",
+      "title": "MedMCQA: A Large-scale Multi-Subject Multi-Choice Dataset for Medical domain Question Answering",
+      "url": "https://proceedings.mlr.press/v174/pal22a.html",
+      "revision": "91c6572c454088bf71b679ad90aa8dffcd0d5868",
+      "license": "Apache-2.0 selon la fiche du corpus",
+      "reading": "Fiche du corpus, lecture des champs et partition de validation",
+      "report": "research/benchmarks/2026-12-10-olala-compression-medicale.md"
+    },
+    {
+      "key": "pubmedqa",
+      "title": "PubMedQA: A Dataset for Biomedical Research Question Answering",
+      "url": "https://arxiv.org/abs/1909.06146",
+      "revision": "9001f2853fb87cab8d220904e0de81ac6973b318",
+      "license": "MIT selon la fiche du corpus",
+      "reading": "Fiche, labels et exclusion des identifiants annotés des partitions de calibration",
+      "report": "research/benchmarks/2026-12-10-olala-compression-medicale.md"
+    },
+    {
+      "key": "opus_emea_v3",
+      "title": "OPUS EMEA v3",
+      "url": "https://opus.nlpl.eu/datasets/EMEA",
+      "revision": "v3, archive Moses en-fr",
+      "reading": "Notice primaire et documentation embarquée, extraction de passages français et anglais",
+      "report": "research/benchmarks/2026-12-10-olala-compression-medicale.md"
+    },
+    {
+      "key": "orphadata_product1",
+      "title": "Orphadata Product 1, Rare Diseases and Alignment with Terminologies and Databases",
+      "url": "https://www.orphadata.com/_alignments/",
+      "revision": "XML Product 1 du 23 juin 2026",
+      "license": "CC-BY-4.0",
+      "reading": "Fiche, métadonnées XML et champs terminologiques français et anglais",
+      "report": "research/benchmarks/2026-12-10-olala-compression-medicale.md"
+    },
+    {
+      "key": "wikimedia_wikipedia_fr_20231101",
+      "title": "Wikimedia Wikipedia, extrait français du 1er novembre 2023",
+      "url": "https://huggingface.co/datasets/wikimedia/wikipedia/tree/b4c48878f631fc348dd47a4d89c3d1e4b928a0de/20231101.fr",
+      "revision": "b4c48878f631fc348dd47a4d89c3d1e4b928a0de",
+      "license": "CC-BY-SA-3.0 et GFDL selon la fiche du corpus",
+      "reading": "Fiche du corpus, schéma et extraction du premier fragment Parquet",
+      "report": "research/benchmarks/2026-12-10-priorite-francais.md"
+    },
+    {
+      "key": "olala_mini_technical_report",
+      "title": "Olala v1.0 mini Technical Report",
+      "authors": ["OVHai LLM Research Team"],
+      "url": "https://huggingface.co/OVHaiLLM/Olala-v1.0-mini-7A1B/blob/8528ab5107fb64fd5f8e74d57cfa9d8dfa81d1d7/Olala-v1.0-mini.pdf",
+      "revision": "8528ab5107fb64fd5f8e74d57cfa9d8dfa81d1d7",
+      "reading": "Lecture ciblée des sections 3.4, 8.2, 12 et C sur Mamba-3, les mélanges de types et les activations extrêmes",
+      "report": "research/benchmarks/2026-12-10-olala-mini-q8-budget-identique.md"
+    },
+    {
+      "key": "qwen3_technical_report",
+      "title": "Qwen3 Technical Report",
+      "first_posted": "14 May 2025",
+      "url": "https://arxiv.org/abs/2505.09388",
+      "doi": "10.48550/arXiv.2505.09388",
+      "reading": "Architecture dense et vérification de la configuration du checkpoint 0.6B",
+      "report": "research/benchmarks/2026-12-10-qwen3-q8-budget-identique.md"
+    },
+    {
+      "key": "sfmp",
+      "title": "SFMP: Fine-Grained, Hardware-Friendly and Search-Free Mixed-Precision Quantization for Large Language Models",
+      "authors": ["Xin Nie", "Haicheng Zhang", "Liang Dong", "Beining Feng", "Jinhong Weng", "Guiling Sun"],
+      "first_posted": "1 Feb 2026",
+      "url": "https://arxiv.org/abs/2602.01027v2",
+      "doi": "10.48550/arXiv.2602.01027"
+    },
+    {
+      "key": "t_mac",
+      "title": "T-MAC: CPU Renaissance via Table Lookup for Low-Bit LLM Deployment on Edge",
+      "authors": ["Jianyu Wei", "Shijie Cao", "Ting Cao", "Lingxiao Ma", "Lei Wang", "Yanyong Zhang", "Mao Yang"],
+      "first_posted": "25 Jun 2024",
+      "url": "https://arxiv.org/abs/2407.00088v2",
+      "doi": "10.48550/arXiv.2407.00088"
+    },
+    {
+      "key": "scalebits",
+      "title": "ScaleBITS: Scalable Bitwidth Search for Hardware-Aligned Mixed-Precision LLMs",
+      "authors": ["Xinlin Li", "Timothy Chou", "Josh Fromm", "Zichang Liu", "Yunjie Pan", "Christina Fragouli"],
+      "first_posted": "6 Feb 2026",
+      "url": "https://arxiv.org/abs/2602.17698v1",
+      "doi": "10.48550/arXiv.2602.17698"
+    },
+    {
+      "key": "polyq",
+      "title": "PolyQ: Codesigning End-to-End Quantization Framework for Scalable Edge CPU LLM Inference",
+      "authors": ["Hyunwoo Oh", "Suyeon Jang", "Hanning Chen", "KyungIn Nam", "Sanggeon Yun", "Ryozo Masukawa", "Mohsen Imani"],
+      "first_posted": "16 Jul 2026",
+      "url": "https://arxiv.org/abs/2607.14618",
+      "doi": "10.48550/arXiv.2607.14618"
+    },
+    {
+      "key": "gptq",
+      "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+      "authors": [
+        "Elias Frantar",
+        "Saleh Ashkboos",
+        "Torsten Hoefler",
+        "Dan Alistarh"
+      ],
+      "first_posted": "31 Oct 2022",
+      "url": "https://arxiv.org/abs/2210.17323",
+      "doi": "10.48550/arXiv.2210.17323"
+    },
+    {
+      "key": "obq",
+      "title": "Optimal Brain Compression: A Framework for Accurate Post-Training Quantization and Pruning",
+      "authors": [
+        "Elias Frantar",
+        "Sidak Pal Singh",
+        "Dan Alistarh"
+      ],
+      "first_posted": "24 Aug 2022",
+      "url": "https://arxiv.org/abs/2208.11580",
+      "doi": "10.48550/arXiv.2208.11580"
+    },
+    {
+      "key": "awq",
+      "title": "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration",
+      "authors": [
+        "Ji Lin",
+        "Jiaming Tang",
+        "Haotian Tang",
+        "Shang Yang",
+        "Wei-Ming Chen",
+        "Wei-Chen Wang",
+        "Guangxuan Xiao",
+        "Xingyu Dang",
+        "Chuang Gan",
+        "Song Han"
+      ],
+      "first_posted": "1 Jun 2023",
+      "url": "https://arxiv.org/abs/2306.00978",
+      "doi": "10.48550/arXiv.2306.00978"
+    },
+    {
+      "key": "smoothquant",
+      "title": "SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models",
+      "authors": [
+        "Guangxuan Xiao",
+        "Ji Lin",
+        "Mickael Seznec",
+        "Hao Wu",
+        "Julien Demouth",
+        "Song Han"
+      ],
+      "first_posted": "18 Nov 2022",
+      "url": "https://arxiv.org/abs/2211.10438",
+      "doi": "10.48550/arXiv.2211.10438"
+    },
+    {
+      "key": "hawq",
+      "title": "HAWQ: Hessian AWare Quantization of Neural Networks with Mixed-Precision",
+      "authors": [
+        "Zhen Dong",
+        "Zhewei Yao",
+        "Amir Gholami",
+        "Michael Mahoney",
+        "Kurt Keutzer"
+      ],
+      "first_posted": "29 Apr 2019",
+      "url": "https://arxiv.org/abs/1905.03696",
+      "doi": "10.48550/arXiv.1905.03696"
+    },
+    {
+      "key": "hawq_v2",
+      "title": "HAWQ-V2: Hessian Aware trace-Weighted Quantization of Neural Networks",
+      "authors": [
+        "Zhen Dong",
+        "Zhewei Yao",
+        "Yaohui Cai",
+        "Daiyaan Arfeen",
+        "Amir Gholami",
+        "Michael W. Mahoney",
+        "Kurt Keutzer"
+      ],
+      "first_posted": "10 Nov 2019",
+      "url": "https://arxiv.org/abs/1911.03852",
+      "doi": "10.48550/arXiv.1911.03852"
+    },
+    {
+      "key": "autoround",
+      "title": "Optimize Weight Rounding via Signed Gradient Descent for the Quantization of LLMs",
+      "authors": [
+        "Wenhua Cheng",
+        "Weiwei Zhang",
+        "Haihao Shen",
+        "Yiyang Cai",
+        "Xin He",
+        "Kaokao Lv",
+        "Yi Liu"
+      ],
+      "first_posted": "11 Sep 2023",
+      "url": "https://arxiv.org/abs/2309.05516",
+      "doi": "10.48550/arXiv.2309.05516"
+    },
+    {
+      "key": "zeroquant",
+      "title": "ZeroQuant: Efficient and Affordable Post-Training Quantization for Large-Scale Transformers",
+      "authors": [
+        "Zhewei Yao",
+        "Reza Yazdani Aminabadi",
+        "Minjia Zhang",
+        "Xiaoxia Wu",
+        "Conglong Li",
+        "Yuxiong He"
+      ],
+      "first_posted": "4 Jun 2022",
+      "url": "https://arxiv.org/abs/2206.01861",
+      "doi": "10.48550/arXiv.2206.01861"
+    },
+    {
+      "key": "omniquant",
+      "title": "OmniQuant: Omnidirectionally Calibrated Quantization for Large Language Models",
+      "authors": [
+        "Wenqi Shao",
+        "Mengzhao Chen",
+        "Zhaoyang Zhang",
+        "Peng Xu",
+        "Lirui Zhao",
+        "Zhiqian Li",
+        "Kaipeng Zhang",
+        "Peng Gao",
+        "Yu Qiao",
+        "Ping Luo"
+      ],
+      "first_posted": "25 Aug 2023",
+      "url": "https://arxiv.org/abs/2308.13137",
+      "doi": "10.48550/arXiv.2308.13137"
+    },
+    {
+      "key": "higgs",
+      "title": "Pushing the Limits of Large Language Model Quantization via the Linearity Theorem",
+      "authors": [
+        "Vladimir Malinovskii",
+        "Andrei Panferov",
+        "Ivan Ilin",
+        "Han Guo",
+        "Peter Richtárik",
+        "Dan Alistarh"
+      ],
+      "first_posted": "26 Nov 2024",
+      "url": "https://arxiv.org/abs/2411.17525",
+      "doi": "10.48550/arXiv.2411.17525"
+    },
+    {
+      "key": "slim_llm",
+      "title": "SliM-LLM: Salience-Driven Mixed-Precision Quantization for Large Language Models",
+      "authors": [
+        "Wei Huang",
+        "Haotong Qin",
+        "Yangdong Liu",
+        "Yawei Li",
+        "Qinshuo Liu",
+        "Xianglong Liu",
+        "Luca Benini",
+        "Michele Magno",
+        "Shiming Zhang",
+        "Xiaojuan Qi"
+      ],
+      "first_posted": "23 May 2024",
+      "url": "https://arxiv.org/abs/2405.14917",
+      "doi": "10.48550/arXiv.2405.14917",
+      "published_url": "https://proceedings.mlr.press/v267/huang25aa.html"
+    },
+    {
+      "key": "bitshare",
+      "title": "BitShare: Sensitivity-Aware Binning and Bit Sharing for Compacting LLM Weight Storage",
+      "authors": ["Qiuyu Ren", "Sudipta Paria", "Aritra Dasgupta", "Swarup Bhunia"],
+      "first_posted": "21 Nov 2026",
+      "url": "https://arxiv.org/abs/2611.28607",
+      "read_version": "https://arxiv.org/html/2611.28607v1"
+    },
+    {
+      "key": "any_precision",
+      "title": "Any-Precision LLM: Low-Cost Deployment of Multiple, Different-Sized LLMs",
+      "authors": ["Yeonhong Park", "Jake Hyun", "SangLyul Cho", "Bonggeun Sim", "Jae W. Lee"],
+      "first_posted": "16 Feb 2024",
+      "url": "https://arxiv.org/abs/2402.10517",
+      "published_url": "https://proceedings.mlr.press/v235/park24e.html"
+    },
+    {
+      "key": "matquant",
+      "title": "Matryoshka Quantization",
+      "authors": ["Pranav Nair", "Puranjay Datta", "Jeff Dean", "Prateek Jain", "Aditya Kusupati"],
+      "first_posted": "10 Feb 2025",
+      "url": "https://arxiv.org/abs/2502.06786"
+    },
+    {
+      "key": "matgptq",
+      "title": "MatGPTQ: Efficient and Accurate Inference over Nested Quantized Models",
+      "authors": ["Maximilian Kleinegger", "Elvir Crnčević", "Dan Alistarh"],
+      "first_posted": "3 Feb 2026",
+      "url": "https://arxiv.org/abs/2602.03537"
+    },
+    {
+      "key": "bitstack",
+      "title": "BitStack: Any-Size Compression of Large Language Models in Variable Memory Environments",
+      "authors": ["Xinghao Wang", "Pengyu Wang", "Bo Wang", "Dong Zhang", "Yunhua Zhou", "Xipeng Qiu"],
+      "first_posted": "31 Oct 2024",
+      "url": "https://arxiv.org/abs/2410.23918"
+    },
+    {
+      "key": "spqr",
+      "title": "SpQR: A Sparse-Quantized Representation for Near-Lossless LLM Weight Compression",
+      "authors": [
+        "Tim Dettmers",
+        "Ruslan Svirschevski",
+        "Vage Egiazarian",
+        "Denis Kuznedelev",
+        "Elias Frantar",
+        "Saleh Ashkboos",
+        "Alexander Borzunov",
+        "Torsten Hoefler",
+        "Dan Alistarh"
+      ],
+      "first_posted": "5 Jun 2023",
+      "url": "https://arxiv.org/abs/2306.03078",
+      "doi": "10.48550/arXiv.2306.03078"
+    },
+    {
+      "key": "owq",
+      "title": "OWQ: Outlier-Aware Weight Quantization for Efficient Fine-Tuning and Inference of Large Language Models",
+      "authors": [
+        "Changhun Lee",
+        "Jungyu Jin",
+        "Taesu Kim",
+        "Hyungjun Kim",
+        "Eunhyeok Park"
+      ],
+      "first_posted": "4 Jun 2023",
+      "url": "https://arxiv.org/abs/2306.02272",
+      "doi": "10.48550/arXiv.2306.02272"
+    },
+    {
+      "key": "squeezellm",
+      "title": "SqueezeLLM: Dense-and-Sparse Quantization",
+      "authors": [
+        "Sehoon Kim",
+        "Coleman Hooper",
+        "Amir Gholami",
+        "Zhen Dong",
+        "Xiuyu Li",
+        "Sheng Shen",
+        "Michael W. Mahoney",
+        "Kurt Keutzer"
+      ],
+      "first_posted": "13 Jun 2023",
+      "url": "https://arxiv.org/abs/2306.07629",
+      "doi": "10.48550/arXiv.2306.07629"
+    },
+    {
+      "key": "amq",
+      "title": "AMQ: Enabling AutoML for Mixed-precision Weight-Only Quantization of Large Language Models",
+      "authors": [
+        "Sangjun Lee",
+        "Seung-taek Woo",
+        "Jungyu Jin",
+        "Changhun Lee",
+        "Eunhyeok Park"
+      ],
+      "first_posted": "15 Sep 2025",
+      "url": "https://arxiv.org/abs/2509.12019",
+      "doi": "10.48550/arXiv.2509.12019"
+    },
+    {
+      "key": "lloyd_pcm",
+      "title": "Least Squares Quantization in PCM",
+      "authors": ["Stuart P. Lloyd"],
+      "year": 1982,
+      "doi": "10.1109/TIT.1982.1056489",
+      "url": "https://ieeexplore.ieee.org/document/1056489/"
+    },
+    {
+      "key": "llm_int8",
+      "title": "LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale",
+      "authors": [
+        "Tim Dettmers",
+        "Mike Lewis",
+        "Younes Belkada",
+        "Luke Zettlemoyer"
+      ],
+      "first_posted": "15 Aug 2022",
+      "url": "https://arxiv.org/abs/2208.07339",
+      "doi": "10.48550/arXiv.2208.07339"
+    },
+    {
+      "key": "aqlm",
+      "title": "Extreme Compression of Large Language Models via Additive Quantization",
+      "authors": [
+        "Vage Egiazarian",
+        "Andrei Panferov",
+        "Denis Kuznedelev",
+        "Elias Frantar",
+        "Artem Babenko",
+        "Dan Alistarh"
+      ],
+      "first_posted": "11 Jan 2024",
+      "url": "https://arxiv.org/abs/2401.06118",
+      "doi": "10.48550/arXiv.2401.06118",
+      "gpu_pilot": "research/hardware/2026-12-10-reprise-deux-4090.md"
+    },
+    {
+      "key": "gptvq",
+      "title": "GPTVQ: The Blessing of Dimensionality for LLM Quantization",
+      "authors": [
+        "Mart van Baalen",
+        "Andrey Kuzmin",
+        "Ivan Koryakovskiy",
+        "Markus Nagel",
+        "Peter Couperus",
+        "Cedric Bastoul",
+        "Eric Mahurin",
+        "Tijmen Blankevoort",
+        "Paul Whatmough"
+      ],
+      "first_posted": "23 Feb 2024",
+      "url": "https://arxiv.org/abs/2402.15319v2",
+      "doi": "10.48550/arXiv.2402.15319"
+    },
+    {
+      "key": "quip",
+      "title": "QuIP: 2-Bit Quantization of Large Language Models With Guarantees",
+      "authors": [
+        "Jerry Chee",
+        "Yaohui Cai",
+        "Volodymyr Kuleshov",
+        "Christopher De Sa"
+      ],
+      "first_posted": "25 Jul 2023",
+      "url": "https://arxiv.org/abs/2307.13304",
+      "doi": "10.48550/arXiv.2307.13304"
+    },
+    {
+      "key": "quip_hash",
+      "title": "QuIP#: Even Better LLM Quantization with Hadamard Incoherence and Lattice Codebooks",
+      "authors": [
+        "Albert Tseng",
+        "Jerry Chee",
+        "Qingyao Sun",
+        "Volodymyr Kuleshov",
+        "Christopher De Sa"
+      ],
+      "first_posted": "6 Feb 2024",
+      "url": "https://arxiv.org/abs/2402.04396",
+      "doi": "10.48550/arXiv.2402.04396"
+    },
+    {
+      "key": "vptq",
+      "title": "VPTQ: Extreme Low-bit Vector Post-Training Quantization for Large Language Models",
+      "authors": [
+        "Yifei Liu",
+        "Jicheng Wen",
+        "Yang Wang",
+        "Shengyu Ye",
+        "Li Lyna Zhang",
+        "Ting Cao",
+        "Cheng Li",
+        "Mao Yang"
+      ],
+      "first_posted": "25 Sep 2024",
+      "url": "https://arxiv.org/abs/2409.17066",
+      "doi": "10.48550/arXiv.2409.17066"
+    },
+    {
+      "key": "tetra",
+      "title": "Tetra: Serving Leech-Lattice Quantized LLMs at 2.7 Bits per Parameter",
+      "authors": [
+        "Pier-Jean Malandrino"
+      ],
+      "first_posted": "28 Sep 2026",
+      "url": "https://arxiv.org/abs/2609.35465",
+      "doi": "10.48550/arXiv.2609.35465"
+    },
+    {
+      "key": "quarot",
+      "title": "QuaRot: Outlier-Free 4-Bit Inference in Rotated LLMs",
+      "authors": [
+        "Saleh Ashkboos",
+        "Amirkeivan Mohtashami",
+        "Maximilian L. Croci",
+        "Bo Li",
+        "Pashmina Cameron",
+        "Martin Jaggi",
+        "Dan Alistarh",
+        "Torsten Hoefler",
+        "James Hensman"
+      ],
+      "first_posted": "30 Mar 2024",
+      "url": "https://arxiv.org/abs/2404.00456",
+      "doi": "10.48550/arXiv.2404.00456"
+    },
+    {
+      "key": "spinquant",
+      "title": "SpinQuant: LLM quantization with learned rotations",
+      "authors": [
+        "Zechun Liu",
+        "Changsheng Zhao",
+        "Igor Fedorov",
+        "Bilge Soran",
+        "Dhruv Choudhary",
+        "Raghuraman Krishnamoorthi",
+        "Vikas Chandra",
+        "Yuandong Tian",
+        "Tijmen Blankevoort"
+      ],
+      "first_posted": "26 May 2024",
+      "url": "https://arxiv.org/abs/2405.16406",
+      "doi": "10.48550/arXiv.2405.16406",
+      "gpu_pilot": "research/hardware/2026-12-10-reprise-deux-4090.md"
+    },
+    {
+      "key": "sparsegpt",
+      "title": "SparseGPT: Massive Language Models Can Be Accurately Pruned in One-Shot",
+      "authors": [
+        "Elias Frantar",
+        "Dan Alistarh"
+      ],
+      "first_posted": "2 Jan 2023",
+      "url": "https://arxiv.org/abs/2301.00774",
+      "doi": "10.48550/arXiv.2301.00774"
+    },
+    {
+      "key": "wanda",
+      "title": "A Simple and Effective Pruning Approach for Large Language Models",
+      "authors": [
+        "Mingjie Sun",
+        "Zhuang Liu",
+        "Anna Bair",
+        "J. Zico Kolter"
+      ],
+      "first_posted": "20 Jun 2023",
+      "url": "https://arxiv.org/abs/2306.11695",
+      "doi": "10.48550/arXiv.2306.11695"
+    },
+    {
+      "key": "optima",
+      "title": "OPTIMA: Optimal One-shot Pruning for LLMs via Quadratic Programming Reconstruction",
+      "authors": [
+        "Mohammad Mozaffari",
+        "Samuel Kushnir",
+        "Maryam Mehri Dehnavi",
+        "Amir Yazdanbakhsh"
+      ],
+      "first_posted": "15 Dec 2025",
+      "url": "https://arxiv.org/abs/2512.13886",
+      "doi": "10.48550/arXiv.2512.13886"
+    },
+    {
+      "key": "svd_llm",
+      "title": "SVD-LLM: Truncation-aware Singular Value Decomposition for Large Language Model Compression",
+      "authors": [
+        "Xin Wang",
+        "Yu Zheng",
+        "Zhongwei Wan",
+        "Mi Zhang"
+      ],
+      "first_posted": "12 Mar 2024",
+      "url": "https://arxiv.org/abs/2403.07378",
+      "doi": "10.48550/arXiv.2403.07378"
+    },
+    {
+      "key": "caldera",
+      "title": "Compressing Large Language Models using Low Rank and Low Precision Decomposition",
+      "authors": [
+        "Rajarshi Saha",
+        "Naomi Sagan",
+        "Varun Srivastava",
+        "Andrea J. Goldsmith",
+        "Mert Pilanci"
+      ],
+      "first_posted": "29 May 2024",
+      "url": "https://arxiv.org/abs/2405.18886",
+      "doi": "10.48550/arXiv.2405.18886"
+    },
+    {
+      "key": "sltrain",
+      "title": "SLTrain: a sparse plus low-rank approach for parameter and memory efficient pretraining",
+      "authors": [
+        "Andi Han",
+        "Jiaxiang Li",
+        "Wei Huang",
+        "Mingyi Hong",
+        "Akiko Takeda",
+        "Pratik Jawanpuria",
+        "Bamdev Mishra"
+      ],
+      "first_posted": "4 Jun 2024",
+      "url": "https://arxiv.org/abs/2406.02214",
+      "doi": "10.48550/arXiv.2406.02214"
+    },
+    {
+      "key": "entrollm",
+      "title": "EntroLLM: Entropy Encoded Weight Compression for Efficient Large Language Model Inference on Edge Devices",
+      "authors": ["Arnab Sanyal", "Gourav Datta", "Prithwish Mukherjee", "Sandeep P. Chinchali", "Michael Orshansky"],
+      "first_posted": "5 May 2025",
+      "url": "https://arxiv.org/abs/2505.02380v4",
+      "doi": "10.48550/arXiv.2505.02380"
+    },
+    {
+      "key": "zipnn",
+      "title": "ZipNN: Lossless Compression for AI Models",
+      "authors": [
+        "Moshik Hershcovitch",
+        "Andrew Wood",
+        "Leshem Choshen",
+        "Guy Girmonsky",
+        "Roy Leibovitz",
+        "Ilias Ennmouri",
+        "Michal Malka",
+        "Peter Chin",
+        "Swaminathan Sundararaman",
+        "Danny Harnik"
+      ],
+      "first_posted": "7 Nov 2024",
+      "url": "https://arxiv.org/abs/2411.05239",
+      "doi": "10.48550/arXiv.2411.05239"
+    },
+    {
+      "key": "neuzip",
+      "title": "NeuZip: Memory-Efficient Training and Inference with Dynamic Compression of Neural Networks",
+      "authors": [
+        "Yongchang Hao",
+        "Yanshuai Cao",
+        "Lili Mou"
+      ],
+      "first_posted": "28 Oct 2024",
+      "url": "https://arxiv.org/abs/2410.20650",
+      "doi": "10.48550/arXiv.2410.20650"
+    },
+    {
+      "key": "dfloat11",
+      "title": "70% Size, 100% Accuracy: Lossless LLM Compression for Efficient GPU Inference via Dynamic-Length Float (DFloat11)",
+      "authors": [
+        "Tianyi Zhang",
+        "Mohsen Hariri",
+        "Shaochen Zhong",
+        "Vipin Chaudhary",
+        "Yang Sui",
+        "Xia Hu",
+        "Anshumali Shrivastava"
+      ],
+      "first_posted": "15 Apr 2025",
+      "url": "https://arxiv.org/abs/2504.11651",
+      "doi": "10.48550/arXiv.2504.11651"
+    },
+    {
+      "key": "zipserv",
+      "title": "ZipServ: Fast and Memory-Efficient LLM Inference with Hardware-Aware Lossless Compression",
+      "authors": [
+        "Ruibo Fan",
+        "Xiangrui Yu",
+        "Xinglin Pan",
+        "Zeyu Li",
+        "Weile Luo",
+        "Qiang Wang",
+        "Wei Wang",
+        "Xiaowen Chu"
+      ],
+      "first_posted": "18 Mar 2026",
+      "url": "https://arxiv.org/abs/2603.17435",
+      "doi": "10.48550/arXiv.2603.17435"
+    },
+    {
+      "key": "neuralzip",
+      "title": "NeuralZip: Reusable Setup for Fast Lossless Compression",
+      "authors": [
+        "Martín Bravo",
+        "Samuel Horváth",
+        "Gonzalo Navarro",
+        "Andrés Abeliuk"
+      ],
+      "first_posted": "7 Oct 2026",
+      "url": "https://arxiv.org/abs/2610.09916",
+      "doi": "10.48550/arXiv.2610.09916"
+    },
+    {
+      "key": "mc_moe",
+      "title": "Mixture Compressor for Mixture-of-Experts LLMs Gains More",
+      "authors": [
+        "Wei Huang",
+        "Yue Liao",
+        "Jianhui Liu",
+        "Ruifei He",
+        "Haoru Tan",
+        "Shiming Zhang",
+        "Hongsheng Li",
+        "Si Liu",
+        "Xiaojuan Qi"
+      ],
+      "first_posted": "8 Oct 2024",
+      "url": "https://arxiv.org/abs/2410.06270",
+      "doi": "10.48550/arXiv.2410.06270"
+    },
+    {
+      "key": "edgemoe",
+      "title": "EdgeMoE: Empowering Sparse Large Language Models on Mobile Devices",
+      "authors": [
+        "Rongjie Yi",
+        "Liwei Guo",
+        "Shiyun Wei",
+        "Ao Zhou",
+        "Shangguang Wang",
+        "Mengwei Xu"
+      ],
+      "first_posted": "28 Aug 2023",
+      "url": "https://arxiv.org/abs/2308.14352",
+      "doi": "10.48550/arXiv.2308.14352"
+    },
+    {
+      "key": "reap",
+      "title": "REAP the Experts: Why Pruning Prevails for One-Shot MoE compression",
+      "authors": [
+        "Mike Lasby",
+        "Ivan Lazarevich",
+        "Nish Sinnadurai",
+        "Sean Lie",
+        "Yani Ioannou",
+        "Vithursan Thangarasa"
+      ],
+      "first_posted": "15 Oct 2025",
+      "url": "https://arxiv.org/abs/2510.13999",
+      "doi": "10.48550/arXiv.2510.13999"
+    },
+    {
+      "key": "kivi",
+      "title": "KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache",
+      "authors": [
+        "Zirui Liu",
+        "Jiayi Yuan",
+        "Hongye Jin",
+        "Shaochen Zhong",
+        "Zhaozhuo Xu",
+        "Vladimir Braverman",
+        "Beidi Chen",
+        "Xia Hu"
+      ],
+      "first_posted": "5 Feb 2024",
+      "url": "https://arxiv.org/abs/2402.02750",
+      "doi": "10.48550/arXiv.2402.02750"
+    },
+    {
+      "key": "kvquant",
+      "title": "KVQuant: Towards 10 Million Context Length LLM Inference with KV Cache Quantization",
+      "authors": [
+        "Coleman Hooper",
+        "Sehoon Kim",
+        "Hiva Mohammadzadeh",
+        "Michael W. Mahoney",
+        "Yakun Sophia Shao",
+        "Kurt Keutzer",
+        "Amir Gholami"
+      ],
+      "first_posted": "31 Jan 2024",
+      "url": "https://arxiv.org/abs/2401.18079",
+      "doi": "10.48550/arXiv.2401.18079"
+    },
+    {
+      "key": "turboquant",
+      "title": "TurboQuant: Online Vector Quantization with Near-optimal Distortion Rate",
+      "authors": [
+        "Amir Zandieh",
+        "Majid Daliri",
+        "Majid Hadian",
+        "Vahab Mirrokni"
+      ],
+      "first_posted": "28 Apr 2025",
+      "url": "https://arxiv.org/abs/2504.19874",
+      "doi": "10.48550/arXiv.2504.19874"
+    },
+    {
+      "key": "rfid_moe",
+      "title": "Effective MoE-based LLM Compression by Exploiting Heterogeneous Inter-Group Experts Routing Frequency and Information Density",
+      "authors": [
+        "Zhendong Mi",
+        "Yixiao Chen",
+        "Pu Zhao",
+        "Xiaodong Yu",
+        "Hao Wang",
+        "Yanzhi Wang",
+        "Shaoyi Huang"
+      ],
+      "first_posted": "10 Feb 2026",
+      "url": "https://arxiv.org/abs/2602.09316",
+      "doi": "10.48550/arXiv.2602.09316"
+    },
+    {
+      "key": "moe_composable",
+      "title": "Benchmarking Composable Compression Techniques in Mixture-of-Experts LLMs",
+      "authors": [
+        "Afsara Benazir",
+        "Chen Chen",
+        "Rongxiao Qu",
+        "Jiabo Huang",
+        "Jingtao Li",
+        "Lingjuan Lyu"
+      ],
+      "first_posted": "22 Aug 2026",
+      "url": "https://arxiv.org/abs/2608.21693",
+      "doi": "10.48550/arXiv.2608.21693"
+    },
+    {
+      "key": "hyperquant",
+      "title": "HyperQuant: A Rate-Distortion-Optimal Quantization Pipeline for Large Language and Diffusion Models",
+      "authors": [
+        "Yuval Domb",
+        "Hadar Sackstein",
+        "Tomer Solberg"
+      ],
+      "first_posted": "22 Jun 2026",
+      "url": "https://arxiv.org/abs/2606.23406",
+      "doi": "10.48550/arXiv.2606.23406"
+    },
+    {
+      "key": "lossless_shannon",
+      "title": "Approaching Shannon Bound with Lossless LLM Weight Compression",
+      "authors": [
+        "Hongshi Tan",
+        "Yao Chen",
+        "Gustavo Alonso",
+        "Weng-Fai Wong",
+        "Bingsheng He"
+      ],
+      "first_posted": "14 Jun 2026",
+      "url": "https://arxiv.org/abs/2606.15789",
+      "doi": "10.48550/arXiv.2606.15789"
+    },
+    {
+      "key": "survey_gao",
+      "title": "A Survey of Large Language Model Quantization: Representation, Optimization, System, Evaluation, Application and Frontier",
+      "authors": [
+        "Haotian Gao",
+        "Feng Zhang",
+        "Changya Li",
+        "Guanghua Yu",
+        "Yutong Tian",
+        "Xiaotong Zhang",
+        "Hong Yu",
+        "Han Liu"
+      ],
+      "first_posted": "3 Dec 2026",
+      "url": "https://arxiv.org/abs/2612.04985",
+      "doi": "10.48550/arXiv.2612.04985",
+      "reading": "Lecture ciblée du cadre, des objectifs d’optimisation et de l’évaluation, v1",
+      "report": "research/decisions/008-compression-automatique.md"
+    },
+    {
+      "key": "survey_rakka",
+      "title": "Mixed-Precision Quantization for Language Models: Techniques and Prospects",
+      "authors": ["Mariam Rakka", "Marios Fournarakis", "Olga Krestinskaya", "Jinane Bazzi", "Khaled N. Salama", "Fadi Kurdahi", "Ahmed M. Eltawil", "Mohammed E. Fouda"],
+      "first_posted": "19 Oct 2025",
+      "url": "https://arxiv.org/html/2510.16805v1",
+      "doi": "10.48550/arXiv.2510.16805",
+      "reading": "Lecture ciblée de la taxonomie et des comparaisons de précision mixte, v1",
+      "report": "research/decisions/008-compression-automatique.md"
+    },
+    {
+      "key": "survey_park",
+      "title": "A Comprehensive Survey of Compression Algorithms for Language Models",
+      "authors": ["Seungcheol Park", "Jaehyeon Choi", "Sojin Lee", "U Kang"],
+      "first_posted": "27 Jan 2024",
+      "url": "https://arxiv.org/html/2401.15347v1",
+      "doi": "10.48550/arXiv.2401.15347",
+      "reading": "Lecture ciblée des familles et des recommandations de la discussion, v1",
+      "report": "research/decisions/008-compression-automatique.md"
+    },
+    {
+      "key": "unicomp",
+      "title": "UniComp: A Unified Evaluation of Large Language Model Compression via Pruning, Quantization, and Distillation",
+      "authors": [
+        "Jonathan von Rad",
+        "Yong Cao",
+        "Andreas Geiger"
+      ],
+      "first_posted": "9 Feb 2026",
+      "url": "https://arxiv.org/abs/2602.09130",
+      "doi": "10.48550/arXiv.2602.09130"
+    },
+    {
+      "key": "lplr",
+      "title": "Matrix Compression via Randomized Low Rank and Low Precision Factorization",
+      "authors": [
+        "Rajarshi Saha",
+        "Varun Srivastava",
+        "Mert Pilanci"
+      ],
+      "first_posted": "17 Oct 2023",
+      "url": "https://arxiv.org/abs/2310.11028",
+      "doi": "10.48550/arXiv.2310.11028"
+    },
+    {
+      "key": "slim",
+      "title": "SLiM: One-shot Quantization and Sparsity with Low-rank Approximation for LLM Weight Compression",
+      "authors": [
+        "Mohammad Mozaffari",
+        "Amir Yazdanbakhsh",
+        "Maryam Mehri Dehnavi"
+      ],
+      "year": 2025,
+      "url": "https://proceedings.mlr.press/v267/mozaffari25a.html"
+    },
+    {
+      "key": "mone",
+      "title": "MoNE: Replacing Redundant Experts with Lightweight Novices for Structured Pruning of MoE",
+      "authors": [
+        "Geng Zhang",
+        "Yuxuan Han",
+        "Yuxuan Lou",
+        "Yiqi Zhang",
+        "Wangbo Zhao",
+        "Yang You"
+      ],
+      "first_posted": "1 Jul 2025",
+      "url": "https://arxiv.org/abs/2507.00390",
+      "doi": "10.48550/arXiv.2507.00390"
+    },
+    {
+      "key": "mone_comparison",
+      "title": "What We Keep of What We Forget: Replacement Operators and Routing Semantics in Training-Free MoE Expert Pruning",
+      "authors": [
+        "Ezza Ali",
+        "Sehrish Bibi",
+        "Momina Moetesum",
+        "Faisal Shafait"
+      ],
+      "url": "https://arxiv.org/abs/2610.41366",
+      "doi": "10.48550/arXiv.2610.41366"
+    },
+    {
+      "key": "product_quantization",
+      "title": "Product Quantization for Nearest Neighbor Search",
+      "authors": [
+        "Hervé Jégou",
+        "Matthijs Douze",
+        "Cordelia Schmid"
+      ],
+      "year": 2011,
+      "url": "https://doi.org/10.1109/TPAMI.2010.57",
+      "doi": "10.1109/TPAMI.2010.57"
+    },
+    {
+      "key": "additive_quantization",
+      "title": "Additive Quantization for Extreme Vector Compression",
+      "authors": [
+        "Artem Babenko",
+        "Victor Lempitsky"
+      ],
+      "year": 2014,
+      "url": "https://openaccess.thecvf.com/content_cvpr_2014/html/Babenko_Additive_Quantization_for_2014_CVPR_paper.html"
+    },
+    {
+      "key": "residual_vector_quantization",
+      "title": "Approximate Nearest Neighbor Search by Residual Vector Quantization",
+      "authors": [
+        "Yongjian Chen",
+        "Tao Guan",
+        "Cheng Wang"
+      ],
+      "year": 2010,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22163524/",
+      "doi": "10.3390/s101211259"
+    },
+    {
+      "key": "autompq",
+      "title": "AutoMPQ: Automatic Mixed-Precision Neural Network Search via Few-Shot Quantization Adapter",
+      "year": 2024,
+      "url": "https://doi.org/10.1109/TETCI.2024.3394679",
+      "doi": "10.1109/TETCI.2024.3394679"
+    },
+    {
+      "key": "mopeq",
+      "title": "MoPEQ: Mixture of Mixed Precision Quantized Experts",
+      "year": 2025,
+      "url": "https://openaccess.thecvf.com/content/ICCV2025W/BiVision/papers/Chitty-Venkata_MoPEQ_Mixture_of_Mixed_Precision_Quantized_Experts_ICCVW_2025_paper.pdf"
+    },
+    {
+      "key": "survey_zhu",
+      "title": "A Survey on Model Compression for Large Language Models",
+      "authors": ["Xunyu Zhu", "Jian Li", "Yong Liu", "Can Ma", "Weiping Wang"],
+      "year": 2024,
+      "url": "https://aclanthology.org/2024.tacl-1.85/",
+      "doi": "10.1162/tacl_a_00704",
+      "reading": "Lecture ciblée de la taxonomie et des métriques d’évaluation",
+      "report": "research/decisions/008-compression-automatique.md"
+    },
+    {
+      "key": "trinity",
+      "title": "The Compression Trinity for LLMs",
+      "authors": [
+        "Mohammad Mozaffari"
+      ],
+      "year": 2026,
+      "url": "https://www.cs.toronto.edu/~mmozaffari/compression-trinity/index.html"
+    },
+    {
+      "key": "multiple_choice_knapsack",
+      "title": "The Multiple-Choice Knapsack Problem",
+      "authors": [
+        "Prabhakant Sinha",
+        "Andris A. Zoltners"
+      ],
+      "year": 1979,
+      "doi": "10.1287/opre.27.3.503",
+      "url": "https://pubsonline.informs.org/doi/10.1287/opre.27.3.503"
+    },
+    {
+      "key": "mixquant",
+      "title": "MixQuant: Adaptive Mixed-Precision Quantization for Large Language Models",
+      "authors": [
+        "Ashitabh Misra",
+        "Madhav Agrawal",
+        "Arham Jain",
+        "Tarek Abdelzaher"
+      ],
+      "first_posted": "25 Jul 2026",
+      "url": "https://arxiv.org/abs/2607.23047v2",
+      "doi": "10.48550/arXiv.2607.23047"
+    },
+    {
+      "key": "coopq",
+      "title": "CoopQ: Cooperative Game Inspired Layerwise Mixed Precision Quantization for LLMs",
+      "authors": [
+        "Junchen Zhao",
+        "Ali Derakhshan",
+        "Jayden Hyman",
+        "Junhao Dong",
+        "Sangeetha Abdu Jyothi",
+        "Ian Harris"
+      ],
+      "first_posted": "ACL Findings, Jul 2026",
+      "url": "https://aclanthology.org/2026.findings-acl.373/",
+      "doi": "10.18653/v1/2026.findings-acl.373"
+    },
+    {
+      "key": "balancer",
+      "title": "Budget-Aware LLM Quantization and Low-Rank Correction via Information-Guided Subspace Matrices",
+      "authors": [
+        "Sinuo Fan",
+        "Yingjie Lao"
+      ],
+      "first_posted": "IJCAI 2026",
+      "url": "https://ijcai.org/proceedings/2026/475",
+      "doi": "10.24963/ijcai.2026/475"
+    },
+    {
+      "key": "dictllm",
+      "title": "DictLLM: Post-training Compression of Large Language Model with Dictionary Kernels",
+      "authors": [
+        "Jinho Park",
+        "Se Young Chun",
+        "Mingoo Seok"
+      ],
+      "first_posted": "5 Nov 2026",
+      "url": "https://arxiv.org/abs/2611.08082v1",
+      "doi": "10.48550/arXiv.2611.08082",
+      "repository": "https://github.com/jp4327/dictllm",
+      "revision": "23f5d827e6a8fd61eaf0df70ec28b05fcb3083f6",
+      "license": "Apache-2.0"
+    },
+    {
+      "key": "basis_sharing",
+      "title": "Basis Sharing: Cross-Layer Parameter Sharing for Large Language Model Compression",
+      "authors": [
+        "Jingcun Wang",
+        "Yu-Guang Chen",
+        "Ing-Chao Lin",
+        "Bing Li",
+        "Grace Li Zhang"
+      ],
+      "first_posted": "2 Oct 2024",
+      "url": "https://arxiv.org/abs/2410.03765v1",
+      "doi": "10.48550/arXiv.2410.03765",
+      "repository": "https://github.com/TUDa-HWAI/Basis_Sharing",
+      "revision": "62b0f0a59eca96a5e87ce1fd84302ecbd1f61085",
+      "license": "Apache-2.0"
+    },
+    {
+      "key": "cospadi",
+      "title": "CoSpaDi: Compressing LLMs via Calibration-Guided Sparse Dictionary Learning",
+      "authors": [
+        "Denis Makhov",
+        "Dmitriy Shopkhoev",
+        "Magauiya Zhussip",
+        "Ammar Ali",
+        "Stamatios Lefkimmiatis"
+      ],
+      "first_posted": "26 Sep 2025",
+      "url": "https://arxiv.org/abs/2509.22075v8",
+      "doi": "10.48550/arXiv.2509.22075",
+      "repository": "https://github.com/mts-ai/CoSpaDi",
+      "revision": "ca885c31756042581a0b0b8dbc109d497ad2e952",
+      "license": "Apache-2.0"
+    },
+    {
+      "key": "deltallm",
+      "title": "DeltaLLM: Compress LLMs with Low-Rank Deltas between Shared Weights",
+      "authors": [
+        "Liana Mikaelyan",
+        "Ayyoob Imani",
+        "Mathew Salvaris",
+        "Parth Pathak",
+        "Mohsen Fayyaz"
+      ],
+      "first_posted": "30 Jan 2025",
+      "url": "https://arxiv.org/abs/2501.18596v2",
+      "doi": "10.48550/arXiv.2501.18596"
+    },
+    {
+      "key": "learnable_subspace_projections",
+      "title": "Learning Functional Subspaces for Neural Network Compression",
+      "authors": [
+        "Massimo Bini",
+        "Anders Christensen",
+        "Stephan Alaniz",
+        "Judah Goldfeder",
+        "Ole Winther",
+        "Yann LeCun",
+        "Ravid Shwartz-Ziv",
+        "Zeynep Akata"
+      ],
+      "first_posted": "30 Sep 2026",
+      "url": "https://arxiv.org/abs/2609.40127v1",
+      "doi": "10.48550/arXiv.2609.40127"
+    },
+    {
+      "key": "cross_layer_subspace_coupling",
+      "title": "Cross-Layer Subspace Coupling for LLM Compression: A Unifying Framework and Its Empirical Limits",
+      "authors": [
+        "Snigdha Chandan Khilar"
+      ],
+      "first_posted": "29 May 2026",
+      "url": "https://arxiv.org/abs/2605.30836v2",
+      "doi": "10.48550/arXiv.2605.30836"
+    },
+    {
+      "key": "sharvet",
+      "title": "SharVeT: Similarity-aware Parameter Sharing with Vector-based Tuning for Efficient LLM Compression",
+      "authors": [
+        "Jeongin Yun",
+        "Jaeri Lee",
+        "Jongjin Kim",
+        "Minjun Kim",
+        "Jinho Song",
+        "U Kang"
+      ],
+      "first_posted": "Jul 2026",
+      "url": "https://aclanthology.org/2026.acl-long.2213/",
+      "doi": "10.18653/v1/2026.acl-long.2213",
+      "repository": "https://github.com/snudatalab/SharVeT",
+      "revision": "1e479be7f7b5693b668e04d300d1cef35f647d20",
+      "license": "PolyForm Noncommercial 1.0.0 (README)"
+    },
+    {
+      "key": "dictformer",
+      "title": "DictFormer: Tiny Transformer with Shared Dictionary",
+      "authors": [
+        "Qian Lou",
+        "Ting Hua",
+        "Yen-Chang Hsu",
+        "Yilin Shen",
+        "Hongxia Jin"
+      ],
+      "first_posted": "2022 (ICLR)",
+      "url": "https://openreview.net/forum?id=GWQWAeE9EpB"
+    },
+    {
+      "key": "duquant",
+      "title": "DuQuant: Distributing Outliers via Dual Transformation Makes Stronger Quantized LLMs",
+      "authors": [
+        "Haokun Lin",
+        "Haobo Xu",
+        "Yichen Wu",
+        "Jingzhi Cui",
+        "Yingtao Zhang",
+        "Linzhan Mou",
+        "Linqi Song",
+        "Zhenan Sun",
+        "Ying Wei"
+      ],
+      "first_posted": "3 Jun 2024",
+      "url": "https://arxiv.org/abs/2406.01721v3",
+      "doi": "10.48550/arXiv.2406.01721",
+      "repository": "https://github.com/Hsu1023/DuQuant",
+      "revision": "ed1dd6915dd569a7580f669579a3ed246ae0c4f5",
+      "license": "MIT"
+    },
+    {
+      "key": "flatquant",
+      "title": "FlatQuant: Flatness Matters for LLM Quantization",
+      "authors": [
+        "Yuxuan Sun",
+        "Ruikang Liu",
+        "Haoli Bai",
+        "Han Bao",
+        "Kang Zhao",
+        "Yuening Li",
+        "Jiaxin Hu",
+        "Xianzhi Yu",
+        "Lu Hou",
+        "Chun Yuan",
+        "Xin Jiang",
+        "Wulong Liu",
+        "Jun Yao"
+      ],
+      "first_posted": "12 Oct 2024",
+      "url": "https://arxiv.org/abs/2410.09426v4",
+      "doi": "10.48550/arXiv.2410.09426",
+      "repository": "https://github.com/ruikangliu/FlatQuant",
+      "revision": "9d88ffcb7d2c6bda59fb5c44dad36adc101aadb1",
+      "license": "MIT"
+    },
+    {
+      "key": "ostquant",
+      "title": "OSTQuant: Refining Large Language Model Quantization with Orthogonal and Scaling Transformations for Better Distribution Fitting",
+      "authors": [
+        "Xing Hu",
+        "Yuan Cheng",
+        "Dawei Yang",
+        "Zukang Xu",
+        "Zhihang Yuan",
+        "Jiangyong Yu",
+        "Chen Xu",
+        "Zhixuan Chen",
+        "Zhe Jiang",
+        "Sifan Zhou"
+      ],
+      "first_posted": "23 Jan 2025",
+      "url": "https://arxiv.org/abs/2501.13987v1",
+      "doi": "10.48550/arXiv.2501.13987",
+      "repository": "https://github.com/BrotherHappy/OSTQuant",
+      "revision": "ab64362da147291612d077accaab5d3ed7b508b6",
+      "license": "Apache-2.0"
+    },
+    {
+      "key": "paroquant",
+      "title": "ParoQuant: Pairwise Rotation Quantization for Efficient Reasoning LLM Inference",
+      "authors": [
+        "Yesheng Liang",
+        "Haisheng Chen",
+        "Zihan Zhang",
+        "Song Han",
+        "Zhijian Liu"
+      ],
+      "first_posted": "13 Nov 2025",
+      "url": "https://arxiv.org/abs/2511.10645v2",
+      "doi": "10.48550/arXiv.2511.10645",
+      "repository": "https://github.com/z-lab/paroquant",
+      "revision": "9ee635a9c2e7d02c46b1c0ac4071d69afbbfc1f1",
+      "license": "MIT"
+    },
+    {
+      "key": "optrot",
+      "title": "OptRot: Mitigating Weight Outliers via Data-Free Rotations for Post-Training Quantization",
+      "authors": [
+        "Advait Gadhikar",
+        "Riccardo Grazzi",
+        "James Hensman"
+      ],
+      "first_posted": "30 Dec 2025",
+      "url": "https://arxiv.org/abs/2512.24124v2",
+      "doi": "10.48550/arXiv.2512.24124"
+    },
+    {
+      "key": "butterflyquant",
+      "title": "ButterflyQuant: Ultra-low-bit LLM Quantization through Learnable Orthogonal Butterfly Transforms",
+      "authors": [
+        "Bingxin Xu",
+        "Zhen Dong",
+        "Oussama Elachqar",
+        "Yuzhang Shang"
+      ],
+      "first_posted": "11 Sep 2025",
+      "url": "https://arxiv.org/abs/2509.09679",
+      "doi": "10.48550/arXiv.2509.09679"
+    },
+    {
+      "key": "lopro",
+      "title": "LoPRo: Enhancing Low-Rank Quantization via Permuted Block-Wise Rotation",
+      "authors": [
+        "Hongyaoxing Gu",
+        "Lijuan Hu",
+        "Liye Yu",
+        "Haowei Li",
+        "Fangfang Liu"
+      ],
+      "first_posted": "27 Jan 2026",
+      "url": "https://arxiv.org/abs/2601.19675v1",
+      "doi": "10.48550/arXiv.2601.19675"
+    },
+    {
+      "key": "mixcal",
+      "title": "Compressing Language Models for Specialized Domains",
+      "url": "https://arxiv.org/abs/2502.18424v2",
+      "revision": "v2",
+      "code": "https://github.com/mlsw/domain-compression/tree/37d46daa77f42e317157ba893668e813a53116bc",
+      "license": "aucune licence de code établie, dépôt README seul",
+      "reading": "Sections 3–6, ablations du mélange et des activations, annexes GPTQ-M",
+      "implementation_note": "Pilote diagonal du terme croisé sur iMatrix GGML IQ4_XS, sans code auteur. Gain médical incertain et marge de lecture non franchie.",
+      "report": "research/benchmarks/2026-12-11-moteur-adaptatif.md",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "key": "zipcal",
+      "title": "Frequency Matters: Fast Model-Agnostic Data Curation for Pruning and Quantization",
+      "url": "https://aclanthology.org/2026.emnlp-main.288/",
+      "revision": "EMNLP 2026",
+      "code": "https://github.com/FrancescoMonaco/ZipCal/tree/a06d90ff6f20d3f07ed0b76522c56ae887765988",
+      "license": "AGPL-3.0",
+      "reading": "Objectif de couverture de la section 3 et classement du code source zipf_sampling",
+      "report": "research/audit/2026-12-10-matrice-contributions.md",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "key": "covercal",
+      "title": "Coverage-Based Calibration for Post-Training Quantization via Weighted Set Cover over Outlier Channels",
+      "url": "https://arxiv.org/abs/2604.24008",
+      "reading": "Notice primaire et mécanisme de couverture des canaux",
+      "report": "research/audit/2026-12-10-matrice-contributions.md",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "key": "calibrating_beyond_english",
+      "title": "Calibrating Beyond English: Language Diversity for Better Quantized Multilingual LLM",
+      "url": "https://arxiv.org/abs/2601.18306",
+      "reading": "Notice primaire et portée linguistique",
+      "report": "research/audit/2026-12-10-matrice-contributions.md",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "key": "successive_halving",
+      "title": "Non-stochastic Best Arm Identification and Hyperparameter Optimization",
+      "url": "https://proceedings.mlr.press/v51/jamieson16.html",
+      "revision": "AISTATS 2016, PMLR 51, pages 240–248",
+      "reading": "Allocation successive du budget et comparaison à une allocation uniforme",
+      "license": "aucun code tiers incorporé",
+      "implementation_note": "Préfixes de données indépendants, ancre native protégée et audit séparé. Adaptation locale du principe de Successive Halving.",
+      "report": "research/benchmarks/2026-12-11-moteur-adaptatif.md",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "key": "steerdistill_selective_comparator",
+      "title": "SteerDistill: Quantizing LLM Agents via Closed-Loop Teacher Steering",
+      "url": "https://arxiv.org/abs/2611.13410v1",
+      "revision": "v1, dépôt 959945d602e69e64a64a5d62290feaed9f26cfb9",
+      "code": "https://github.com/air-embodied-brain/SteerDistill/tree/959945d602e69e64a64a5d62290feaed9f26cfb9",
+      "license": "MIT, composants GPTQ Triton Apache-2.0. Poids sous leurs conditions d’origine.",
+      "reading": "Sections 3 à 4, diagnostics de vérification et documentation du checkpoint AWM",
+      "report": "research/benchmarks/2026-12-11-mission-selective.md",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "key": "quant_tool_calling_ladder",
+      "title": "Post-Training k-Quantization and Agentic Tool-Calling Accuracy on Five Qwen3 and Llama Models",
+      "url": "https://github.com/akshayaggarwal99/quant-tool-calling/tree/61bf8454da1a6de4604c626cc682f4dc1f5a3c90",
+      "revision": "61bf8454da1a6de4604c626cc682f4dc1f5a3c90",
+      "license": "MIT déclarée au dépôt",
+      "reading": "Résumé, degrés de précision et différences entre score de schéma et interprétation de la réponse",
+      "report": "research/benchmarks/2026-12-11-mission-selective.md",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "key": "lightweight_tool_probing",
+      "title": "Lightweight Tool Probing: Showing LLM Agents What Their Tools Return",
+      "url": "https://arxiv.org/abs/2611.36974v1",
+      "revision": "v1",
+      "license": "Article CC BY 4.0, code non incorporé",
+      "reading": "Sections 3 à 5, diagnostic de provenance des arguments et réponses observées",
+      "report": "research/benchmarks/2026-12-11-mission-selective.md",
+      "checked_on": "2026-12-11"
+    }
+  ],
+  "software": [
+    {
+      "key": "tacq_official",
+      "title": "TaCQ, projection et GPTQ avec masque",
+      "url": "https://github.com/The-Inscrutable-X/TACQ/tree/cfc4cccfb6b7d6f7d184c9fbc8f9373c3e74569a",
+      "revision": "cfc4cccfb6b7d6f7d184c9fbc8f9373c3e74569a",
+      "license": "Apache-2.0",
+      "related": ["tacq", "gptq"],
+      "report": "research/benchmarks/2026-12-10-competences-qwen3.md"
+    },
+    {
+      "key": "nz_scale_transfer",
+      "title": "TensoTrim, ajustement des échelles des blocs K et IQ",
+      "path": "experiments/consolidation/refit_scales.py",
+      "base_revision": "25eec6f32713886390debe9b03785aa82f015ce3",
+      "base_license": "MIT (dispositions GGML), pilote local",
+      "related": ["nz_q8_refit", "qwen3_1_7b_release", "awq", "gptq"],
+      "report": "research/benchmarks/2026-12-10-transfert-echelles-qwen3-1.7b.md"
+    },
+    {
+      "key": "olala_llama_cpp",
+      "title": "Fork llama.cpp pour Olala",
+      "url": "https://github.com/OVHai-LLM/llama.cpp/tree/7c8d1e7d9b1fa76ec29b5cbe11db19c360a6007a",
+      "revision": "7c8d1e7d9b1fa76ec29b5cbe11db19c360a6007a",
+      "license": "MIT",
+      "related": ["olala_mini_technical_report", "nz_q8_refit"],
+      "report": "research/benchmarks/2026-12-10-olala-mini-q8-budget-identique.md"
+    },
+    {
+      "key": "nz_q8_refit",
+      "title": "TensoTrim, ajustement des échelles Q8_0 à taille exacte",
+      "path": "experiments/consolidation/refit_q8.py",
+      "base_revision": "25eec6f32713886390debe9b03785aa82f015ce3",
+      "base_license": "MIT (format et noyaux GGML)",
+      "related": ["qwen3_technical_report", "awq"],
+      "report": "research/benchmarks/2026-12-10-qwen3-q8-budget-identique.md"
+    },
+    {
+      "key": "fast_hadamard_transform",
+      "title": "Fast Hadamard Transform in CUDA",
+      "url": "https://github.com/Dao-AILab/fast-hadamard-transform/tree/de409a6692c115562f2a6c059fad6b254b50a2b0",
+      "base_revision": "de409a6692c115562f2a6c059fad6b254b50a2b0",
+      "base_license": "BSD-3-Clause",
+      "related": ["spinquant"],
+      "report": "research/hardware/2026-12-10-reprise-deux-4090.md"
+    },
+    {
+      "key": "t_mac_x86",
+      "title": "T-MAC, AVX2 LUT constructor and exact integer accumulation",
+      "url": "https://github.com/microsoft/T-MAC/tree/b7dd3dc51e69f7ebf25d6c1176f8824b2266eced",
+      "revision": "b7dd3dc51e69f7ebf25d6c1176f8824b2266eced",
+      "license": "MIT",
+      "path": "experiments/kernel_audit/probe_tmac.cpp",
+      "related": ["t_mac"]
+    },
+    {
+      "key": "nz_small_vq",
+      "title": "TensoTrim, 8- and 16-entry vector codebooks and full-model selection",
+      "path": "experiments/model_wide",
+      "base_revision": "e79a896ed6656fe4ed06193d42d004e7d0bbdbb2",
+      "base_license": "Apache-2.0 (AQLM)",
+      "related": ["aqlm", "t_mac", "sfmp", "scalebits", "polyq", "gptvq"],
+      "report": "research/benchmarks/2026-12-05-modele-complet-cpu.md"
+    },
+    {
+      "key": "nz_activation_gram",
+      "title": "TensoTrim, CPU activation Gram and fixed-budget refinement allocation",
+      "path": "experiments/activation_gram",
+      "base_revision": "4066b9d406ec1dd4f82809cd735f515adca607ce",
+      "base_license": "MIT (llama.cpp)",
+      "related": ["aqlm", "nz_aqlm_prefix", "gptq", "gptvq"],
+      "report": "research/benchmarks/2026-12-05-gram-activations-cpu.md"
+    },
+    {
+      "key": "nz_aqlm_prefix",
+      "title": "TensoTrim, additive vector prefixes with per-group refinement",
+      "path": "experiments/region_budget/fit_additive.py",
+      "url": "https://github.com/Vahe1994/AQLM/tree/e79a896ed6656fe4ed06193d42d004e7d0bbdbb2",
+      "base_revision": "e79a896ed6656fe4ed06193d42d004e7d0bbdbb2",
+      "base_license": "Apache-2.0",
+      "related": ["aqlm", "quip_hash", "nz_budget_regions"],
+      "report": "research/benchmarks/2026-12-05-aqlm-cpu.md"
+    },
+    {
+      "key": "nz_budget_regions",
+      "title": "TensoTrim, experimental physical region budgets",
+      "path": "experiments/region_budget",
+      "base_revision": "25eec6f32713886390debe9b03785aa82f015ce3",
+      "base_license": "MIT",
+      "related": ["any_precision", "matquant", "matgptq", "aqlm", "caldera", "sparsegpt", "zipnn"],
+      "report": "research/benchmarks/2026-12-05-budget-regional-cpu.md"
+    },
+    {
+      "key": "nz_mix4",
+      "title": "TensoTrim NZ_MIX4, prototype CPU v0",
+      "path": "experiments/residual_codec",
+      "base_revision": "4066b9d406ec1dd4f82809cd735f515adca607ce",
+      "base_license": "MIT",
+      "related": ["nz_q3_r2", "slim_llm", "bitshare"],
+      "report": "research/benchmarks/2026-12-05-mix4-cpu.md"
+    },
+    {
+      "key": "nz_q3_r2",
+      "title": "TensoTrim NZ_Q3_R2, prototype CPU v0",
+      "path": "experiments/residual_codec",
+      "base_revision": "4066b9d406ec1dd4f82809cd735f515adca607ce",
+      "base_license": "MIT",
+      "related": ["lloyd_pcm", "spqr", "squeezellm"],
+      "report": "research/benchmarks/2026-12-05-codec-residuel-cpu.md"
+    },
+    {
+      "key": "ggml",
+      "title": "GGML",
+      "url": "https://github.com/ggml-org/llama.cpp/tree/25eec6f32713886390debe9b03785aa82f015ce3/ggml",
+      "revision": "25eec6f32713886390debe9b03785aa82f015ce3",
+      "license": "MIT"
+    },
+    {
+      "key": "llama_imatrix",
+      "title": "llama-imatrix",
+      "url": "https://github.com/ggml-org/llama.cpp/blob/25eec6f32713886390debe9b03785aa82f015ce3/tools/imatrix/imatrix.cpp",
+      "revision": "25eec6f32713886390debe9b03785aa82f015ce3",
+      "license": "MIT"
+    },
+    {
+      "key": "llama_quantize",
+      "title": "llama-quantize",
+      "url": "https://github.com/ggml-org/llama.cpp/blob/4066b9d406ec1dd4f82809cd735f515adca607ce/tools/quantize/README.md",
+      "license": "MIT",
+      "revision": "4066b9d406ec1dd4f82809cd735f515adca607ce",
+      "note": "Comparateur natif CUDA de la reprise au jalon 01. Génération directe des donneurs IQ3_S, IQ4_XS, IQ4_NL et Q4_K, puis mesure d'un mélange GGUF à octets exacts sur deux réserves."
+    },
+    {
+      "key": "nvidia_autoquantize",
+      "title": "NVIDIA Model Optimizer AutoQuantize",
+      "url": "https://nvidia.github.io/Model-Optimizer/announcements/autoquantize.html",
+      "license": "Apache-2.0"
+    },
+    {
+      "key": "llama_imatrix_benchmark",
+      "title": "llama-imatrix, révision du comparateur SmolLM2 CPU",
+      "url": "https://github.com/ggml-org/llama.cpp/blob/4066b9d406ec1dd4f82809cd735f515adca607ce/tools/imatrix/imatrix.cpp",
+      "revision": "4066b9d406ec1dd4f82809cd735f515adca607ce",
+      "license": "MIT"
+    },
+    {
+      "key": "scipy_milp",
+      "title": "SciPy optimize.milp",
+      "revision": "v1.17.1",
+      "url": "https://github.com/scipy/scipy/blob/v1.17.1/scipy/optimize/_milp.py",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "key": "llamap",
+      "title": "llamap: per-tensor GGUF precision maps from measured output KL",
+      "url": "https://github.com/ggml-org/llama.cpp/discussions/31549",
+      "evidence": "discussion technique consultée"
+    },
+    {
+      "key": "brecq",
+      "title": "BRECQ: Pushing the Limit of Post-Training Quantization by Block Reconstruction",
+      "authors": [
+        "Li, Yuhang",
+        "Gong, Ruihao",
+        "Tan, Xu",
+        "Yang, Yang",
+        "Hu, Peng",
+        "Zhang, Qi",
+        "Yu, Fengwei",
+        "Wang, Wei",
+        "Gu, Shi"
+      ],
+      "first_posted": "2021/02/10",
+      "url": "https://arxiv.org/abs/2102.05426",
+      "doi": "10.48550/arXiv.2102.05426"
+    },
+    {
+      "key": "qdrop",
+      "title": "QDrop: Randomly Dropping Quantization for Extremely Low-bit Post-Training Quantization",
+      "authors": [
+        "Wei, Xiuying",
+        "Gong, Ruihao",
+        "Li, Yuhang",
+        "Liu, Xianglong",
+        "Yu, Fengwei"
+      ],
+      "first_posted": "2022/03/11",
+      "url": "https://arxiv.org/abs/2203.05740",
+      "doi": "10.48550/arXiv.2203.05740"
+    },
+    {
+      "key": "llm_qat",
+      "title": "LLM-QAT: Data-Free Quantization Aware Training for Large Language Models",
+      "authors": [
+        "Liu, Zechun",
+        "Oguz, Barlas",
+        "Zhao, Changsheng",
+        "Chang, Ernie",
+        "Stock, Pierre",
+        "Mehdad, Yashar",
+        "Shi, Yangyang",
+        "Krishnamoorthi, Raghuraman",
+        "Chandra, Vikas"
+      ],
+      "first_posted": "2023/05/29",
+      "url": "https://arxiv.org/abs/2305.17888",
+      "doi": "10.48550/arXiv.2305.17888"
+    },
+    {
+      "key": "pv_tuning",
+      "title": "PV-Tuning: Beyond Straight-Through Estimation for Extreme LLM Compression",
+      "authors": [
+        "Malinovskii, Vladimir",
+        "Mazur, Denis",
+        "Ilin, Ivan",
+        "Kuznedelev, Denis",
+        "Burlachenko, Konstantin",
+        "Yi, Kai",
+        "Alistarh, Dan",
+        "Richtarik, Peter"
+      ],
+      "first_posted": "2024/05/23",
+      "url": "https://arxiv.org/abs/2405.14852",
+      "doi": "10.48550/arXiv.2405.14852",
+      "gpu_pilot": "research/hardware/2026-12-10-reprise-deux-4090.md"
+    },
+    {
+      "key": "bitdistiller",
+      "title": "BitDistiller: Unleashing the Potential of Sub-4-Bit LLMs via Self-Distillation",
+      "authors": [
+        "Du, Dayou",
+        "Zhang, Yijia",
+        "Cao, Shijie",
+        "Guo, Jiaqi",
+        "Cao, Ting",
+        "Chu, Xiaowen",
+        "Xu, Ningyi"
+      ],
+      "first_posted": "2024/02/16",
+      "url": "https://arxiv.org/abs/2402.10631",
+      "doi": "10.48550/arXiv.2402.10631"
+    },
+    {
+      "key": "lfq",
+      "title": "LFQ: Logit-aware Final-block Quantization for Boosting the Generation Quality of Low-Bit Quantized LLMs",
+      "authors": [
+        "Lee, Jung Hyun",
+        "Yang, June Yong",
+        "Choi, Jungwook",
+        "Yang, Eunho"
+      ],
+      "first_posted": "2026/05/28",
+      "url": "https://arxiv.org/abs/2605.29756",
+      "doi": "10.48550/arXiv.2605.29756"
+    },
+    {
+      "key": "signround_v2",
+      "title": "SignRoundV2: Toward Closing the Performance Gap in Extremely Low-Bit Post-Training Quantization for LLMs",
+      "authors": [
+        "Cheng, Wenhua",
+        "Zhang, Weiwei",
+        "Guo, Heng",
+        "Shen, Haihao",
+        "Ma, Zaner"
+      ],
+      "first_posted": "2025/12/04",
+      "url": "https://arxiv.org/abs/2512.04746",
+      "doi": "10.48550/arXiv.2512.04746"
+    },
+    {
+      "key": "rrq",
+      "title": "Recurrent Residual Quantization: A Progressive Multi-Precision Representation for LLMs",
+      "authors": [
+        "Luo, Yu",
+        "Dong, Bo",
+        "Cheng, Wenhua",
+        "Shen, Haihao"
+      ],
+      "first_posted": "2026/08/04",
+      "url": "https://arxiv.org/abs/2608.04048",
+      "doi": "10.48550/arXiv.2608.04048"
+    },
+    {
+      "key": "adaround",
+      "title": "Up or Down? Adaptive Rounding for Post-Training Quantization",
+      "authors": [
+        "Markus Nagel",
+        "Rana Ali Amjad",
+        "Mart van Baalen",
+        "Christos Louizos",
+        "Tijmen Blankevoort"
+      ],
+      "first_posted": "2020",
+      "url": "https://proceedings.mlr.press/v119/nagel20a.html"
+    },
+    {
+      "key": "llm_compressor_qad",
+      "title": "LLM Compressor Quantization-Aware Distillation",
+      "url": "https://github.com/vllm-project/llm-compressor/tree/12f7fe0fa1b4e3f67f786386b0e307c5a7eca5e6/examples/qad",
+      "revision": "12f7fe0fa1b4e3f67f786386b0e307c5a7eca5e6",
+      "license": "Apache-2.0"
+    },
+    {
+      "key": "openbookqa_evaluation",
+      "title": "OpenBookQA",
+      "url": "https://github.com/allenai/OpenBookQA",
+      "data_revision": "388097ea7776314e93a529163e0fea805b8a6454",
+      "license": "Apache-2.0 pour le dépôt de code. Jeu évalué localement, licence non spécifiée sur la carte de la révision utilisée.",
+      "note": "500 questions du test évaluées en GGUF natif, avec permutation des réponses."
+    },
+    {
+      "key": "emea_opus_calibration",
+      "title": "EMEA, OPUS parallel corpus",
+      "url": "https://opus.nlpl.eu/EMEA-v3.php",
+      "revision": "v3, 2018-03-03, paquet Moses EN-FR",
+      "note": "Notices publiques parallèles pour isoler la langue dans le menu médical. Extraits et empreintes gelés localement."
+    },
+    {
+      "key": "frenchmedmcqa_evaluation",
+      "title": "FrenchMedMCQA: A French Multiple-Choice Question Answering Dataset for Medical domain",
+      "url": "https://arxiv.org/abs/2304.04280",
+      "data_revision": "252ac8faf462453974672d9e6569ffa99c358be5",
+      "license": "Apache-2.0",
+      "note": "Sous-ensemble français à réponse unique, 319 questions inédites dans TensoTrim avec deux ordres des choix."
+    },
+    {
+      "key": "medqa_usmle_evaluation",
+      "title": "What Disease Does This Patient Have? A Large-Scale Open Domain Question Answering Dataset from Medical Exams",
+      "url": "https://arxiv.org/abs/2009.13081",
+      "data_revision": "17af9355ef89fba60de966eabaeba797c695f86e",
+      "license": "CC-BY-SA-4.0 pour la distribution GBaker utilisée",
+      "note": "480 questions anglaises USMLE à quatre options évaluées dans deux ordres, sans ajustement sur ce panel."
+    },
+    {
+      "key": "biomistral_evaluation",
+      "title": "BioMistral: A Collection of Open-Source Pretrained Large Language Models for Medical Domains",
+      "url": "https://arxiv.org/abs/2402.10373",
+      "revision": "de8c2dfcead24fd23ccb33f6ca5ff015e9ecdb4b",
+      "license": "Apache-2.0",
+      "note": "GGUF Q4_K_M des auteurs mesuré comme comparateur entraîné au domaine. Aucun entraînement de BioMistral reproduit."
+    }
+  ]
+}
