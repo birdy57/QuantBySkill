@@ -31,6 +31,7 @@ def successive_halving(candidates, reference, evaluate, rank, budget=24):
     if reference not in active:
         raise ValueError("reference must be in the candidate bank")
     sizes = (len(active), math.ceil(len(active) / 2), math.ceil(len(active) / 4))
+    # Count only new evaluation blocks at each rung.
     if sizes[0] + sizes[1] + 2 * sizes[2] > budget:
         raise ValueError("the halving bracket exceeds the block budget")
     trace = []

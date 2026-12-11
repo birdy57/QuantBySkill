@@ -49,6 +49,7 @@ def read_gguf(path):
 
 
 def normalized_shape(shape):
+    # The score manifest drops trailing unit axes from the GGUF shape.
     dimensions = [int(size) for size in shape]
     while len(dimensions) > 1 and dimensions[-1] == 1:
         dimensions.pop()
@@ -59,6 +60,7 @@ def permitted(option, baseline_option, measured):
     if (measured is None or option.tensor_type == baseline_option.tensor_type or
             option.payload_bytes > baseline_option.payload_bytes):
         return True
+    # With a profile, swaps at or below baseline size need a measured transition.
     key = (option.name, baseline_option.tensor_type, option.tensor_type)
     trial = measured.get(key)
     if trial is None:
@@ -90,6 +92,7 @@ def collect_options(source, baseline, manifest, objective, alignment, measured=N
             fixed.append(baseline_option)
             continue
 
+        # Options with the same padded size compete on the proxy score alone.
         best_at_size = {}
         for candidate in row["candidates"]:
             relative = candidate[metric]
@@ -151,6 +154,7 @@ def collect_placement(baseline, manifest):
             raise ValueError(f"invalid matvec cost for {key}")
         extra = math.ceil(max(0, after - before) * 1000)
         trials[key] = {**trial, "min_kl_gain": min(gains), "extra_matvec_ns": extra}
+        # A gain on one corpus cannot make up for a regression on another here.
         if min(gains) > 0:
             options.setdefault(name, []).append(Option(name, codec, size, -min(gains), extra))
 
@@ -180,6 +184,7 @@ def solve(groups, variable_budget, alignment, exact, seconds, max_extra_matvec_n
             raise ValueError("the fixed tensors cannot reach the requested exact budget")
         return [], {"status": "fixed", "mip_gap": 0.0}
 
+    # Charge each tensor its minimum up front, then solve in units of the common increment.
     increments = [size - low for group, low in zip(sizes, minima) for size in group]
     unit = math.gcd(*increments) or 1
     if exact and spare % unit:
@@ -209,6 +214,7 @@ def solve(groups, variable_budget, alignment, exact, seconds, max_extra_matvec_n
     )
     if result.status not in (0, 1) or result.x is None:
         raise ValueError(f"no feasible allocation returned: {result.message}")
+    # A time-limited solve can return an incumbent. Check its byte cost in exact integers.
     rounded = np.rint(result.x).astype(int)
     if np.max(np.abs(rounded - result.x)) > 1e-6 or np.any((rounded < 0) | (rounded > 1)):
         raise ValueError("solver did not return a binary assignment")
@@ -281,6 +287,7 @@ def export(args, source, baseline_reader, baseline, metadata, allocation, fixed_
             if sha256(path) != digest:
                 raise ValueError(f"input changed during allocation or export: {path}")
         digest = sha256(staged)
+        # Publish only after the byte checks. The link fails if another writer claimed the path.
         os.link(staged, args.output)
         return info, digest
 
@@ -368,6 +375,7 @@ def main():
 
     baseline_size = args.baseline.stat().st_size
     alignment = baseline_reader.alignment
+    # Metadata and its padding consume the same budget as the aligned tensor payloads.
     header = baseline_size - sum(align(t.n_bytes, alignment) for t in baseline.values())
     if header != baseline_reader.data_offset:
         raise ValueError("baseline layout does not use fully aligned tensor payloads")

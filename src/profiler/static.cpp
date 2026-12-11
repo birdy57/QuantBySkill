@@ -40,6 +40,7 @@ void add_weight(WeightStatistics& stats, double& m2, float value) {
     }
     stats.minimum = std::min<double>(stats.minimum, value);
     stats.maximum = std::max<double>(stats.maximum, value);
+    // Welford's update keeps the variance stable without retaining the samples.
     const double delta = value - stats.mean;
     stats.mean += delta / static_cast<double>(stats.finite);
     m2 += delta * (value - stats.mean);
@@ -77,10 +78,12 @@ void count_exponents(ggml_type type, std::span<const std::byte> bytes,
 
 TensorProfile profile_tensor(const GgufModel& model, const Tensor& tensor) {
     TensorProfile result;
+    // Only the stored float formats expose a separate exponent for each weight.
     result.stored_exponents.resize(exponent_bins(tensor.type));
 
     const auto* traits = ggml_get_type_traits(tensor.type);
     const auto block = static_cast<std::size_t>(traits->blck_size);
+    // Keep chunk boundaries on codec blocks so each slice can be decoded on its own.
     const auto blocks_per_chunk = std::max<std::size_t>(1, (64 * 1024) / traits->type_size);
     std::vector<std::byte> bytes(blocks_per_chunk * traits->type_size);
     std::vector<float> decoded;
@@ -123,6 +126,7 @@ TensorProfile profile_tensor(const GgufModel& model, const Tensor& tensor) {
     if (result.weights && result.weights->finite > 0) {
         auto& stats = *result.weights;
         stats.population_variance = std::max(0.0, m2 / static_cast<double>(stats.finite));
+        // The outlier cutoff needs the final mean and variance, so scan again.
         if (stats.population_variance > 0) {
             const double cutoff = outlier_sigma * std::sqrt(stats.population_variance);
             scan([&](auto, auto values) {

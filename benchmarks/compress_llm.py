@@ -31,6 +31,7 @@ def write_json(path, record):
 
 
 def paired_samples(reference, candidate, windows, seed=SEED):
+    # Pair corresponding windows before resampling so both models see the same text.
     difference = group_means(candidate, chunks=windows) - group_means(reference, chunks=windows)
     groups = len(difference)
     draws = np.random.default_rng(seed).integers(0, groups, (DRAWS, groups))
@@ -113,6 +114,7 @@ def configure_profile(parser, args):
 
 def profile_quality(row, weights):
     kl = sum(weight * row[split]["kl"] for split, weight in weights.items())
+    # Log perplexity is mean token loss, which is the quantity to average across corpora.
     nll = sum(weight * math.log(row[split]["ppl"]) for split, weight in weights.items())
     return kl, nll
 
@@ -172,6 +174,7 @@ class Compression:
         if args.official_model:
             paths["official_model"] = args.official_model
         self.inputs = {name: dict(path=str(path), sha256=sha256(path)) for name, path in paths.items()}
+        # Reject a corpus reused under a different filename.
         if len({self.inputs[name]["sha256"] for name in corpora}) != len(corpora):
             raise ValueError("calibration, selection and holdout corpora must all have distinct contents")
         original, self.source = read_gguf(args.model)
@@ -218,6 +221,7 @@ class Compression:
         self.report["tools"] = {tool.name: dict(path=str(tool), sha256=sha256(tool)) for tool in tools}
         self.execute("llama-version", [self.perplexity, "--version"])
         self.report["llama_version"] = (self.out / "llama-version.log").read_text().strip()
+        # Keep the general calibration available as the control for domain runs.
         if args.priority_language or args.domain:
             general = self.out / "imatrix-general.gguf"
             priority = self.imatrix if args.mode == "specialized" else self.out / "imatrix-priority.gguf"
@@ -252,6 +256,7 @@ class Compression:
         return self.args.priority_windows if split.startswith("priority_") else self.args.windows
 
     def teacher(self, split, corpus=None):
+        # Reuse the logits from the unquantized source for every candidate on this split.
         path = self.out / f"{split}.kld"
         self.execute(f"{split}-teacher", [self.perplexity, "-m", self.args.model, "-f",
                      corpus if corpus is not None else self.inputs[split]["path"], *self.placement, *self.context,
@@ -276,6 +281,7 @@ class Compression:
             row["quant_seconds"] = make(path)
             row.update(audit(self.source, self.metadata, path))
             row["sha256"] = sha256(path)
+            # Check the serialized budget before spending time on corpus evaluation.
             if row["file_bytes"] > ceiling or row["file_bytes"] >= self.report["source_bytes"]:
                 row["status"] = "outside_budget"
             else:
@@ -352,6 +358,7 @@ class Compression:
         except RECOVERABLE as error:
             self.report.update(decision="challenger_evaluation_failed", holdout_error=str(error))
             return reference
+        # A gain in the weighted objective only counts if every holdout clears its margins.
         bounds = [self.report[f"paired_{split}"] for split in splits]
         eligible = all(bound["kl_increase_upper_95"] <= self.args.kl_margin
                        and bound["ppl_relative_increase_upper_95"] <= self.args.ppl_margin for bound in bounds)
@@ -543,6 +550,7 @@ def main():
         summary["priority_holdout"] = winner["priority_holdout"]
     if args.domain:
         summary.update(domain=args.domain, domain_holdout=winner["priority_holdout"])
+    # The optional audit starts after the choice and its report are final.
     final_corpora = {name: path.resolve() for name, path in (("final_holdout", args.final_holdout),
                     ("priority_final_holdout", args.priority_final_holdout)) if path is not None}
     if final_corpora:

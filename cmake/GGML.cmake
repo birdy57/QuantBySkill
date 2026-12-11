@@ -1,11 +1,13 @@
 include(FetchContent)
 
+# This revision pins the embedded library. The external llama.cpp tools are pinned separately.
 set(TENSOTRIM_LLAMA_REVISION 25eec6f32713886390debe9b03785aa82f015ce3)
 set(TENSOTRIM_LLAMA_SOURCE "" CACHE PATH "Optional local llama.cpp Git checkout at the pinned revision")
 option(TENSOTRIM_NATIVE "Build GGML for the build machine's CPU" OFF)
 
 set(GGML_NATIVE ${TENSOTRIM_NATIVE})
 if(NOT TENSOTRIM_NATIVE)
+    # Build the default library without instructions that depend on the build host.
     foreach(feature SSE42 AVX AVX_VNNI AVX2 BMI2 FMA F16C AVX512 AVX512_VBMI
                     AVX512_VNNI AVX512_BF16 AMX_TILE AMX_INT8 AMX_BF16)
         set(GGML_${feature} OFF)

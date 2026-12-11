@@ -33,6 +33,7 @@ done
 
 universal="$out/universal"
 baseline="$universal/stock-q4_k_m.gguf"
+# The baseline itself proves this exact byte budget is reachable.
 exact=$(stat -c '%s' "$baseline")
 "$python_demo" benchmarks/select_precision.py "$universal/weights.json" "$model" \
     "$universal/imatrix.gguf" "$baseline" "$out/exact.gguf" \

@@ -31,6 +31,7 @@ std::vector<CodecScore> score_tensor(const GgufModel& model, const Tensor& tenso
         double weighted_squared_error{};
         double max_abs_error{};
     };
+    // GGML encodes whole blocks within each row. A block cannot straddle two rows.
     std::vector<Candidate> candidates;
     for (const auto type : types) {
         if (std::ranges::find(mixed_precision_types, type) == mixed_precision_types.end()) {
@@ -45,6 +46,7 @@ std::vector<CodecScore> score_tensor(const GgufModel& model, const Tensor& tenso
     }
 
     double squared_reference = 0;
+    // Diagonal activation energies approximate output error with one weight per input channel.
     double weighted_squared_reference = 0;
     for (std::uint64_t row = 0; row < rows; ++row) {
         model.read(tensor.offset + row * row_bytes, source_data);

@@ -11,6 +11,7 @@ import numpy as np
 
 
 def critical_metadata(reader):
+    # The quantizer can add provenance fields. Model and tokenizer settings must survive.
     architecture = reader.fields["general.architecture"].contents()
     return {
         name: (field.types, field.contents())

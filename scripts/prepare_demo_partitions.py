@@ -9,6 +9,7 @@ import pyarrow.parquet as parquet
 
 
 def prepare(directory):
+    # Share this across splits so a repeated paragraph is kept only in the first one.
     seen = set()
     manifest = {}
     demo = directory / "tensotrim-demo"

@@ -14,6 +14,7 @@ def gguf_string(text):
 
 
 def container(weights, metadata):
+    # Build the header by hand to keep the reader test independent of GGML's writer.
     header = struct.pack("<4sIQQ", b"GGUF", 3, len(weights), len(metadata)) + b"".join(metadata)
     payload = b""
     for name, dimensions, dtype, data in weights:

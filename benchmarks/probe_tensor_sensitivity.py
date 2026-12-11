@@ -60,6 +60,7 @@ def check_changes(reference, baseline, candidate, expected):
             if new.tensor_type.name != expected[name]:
                 raise ValueError(f"probe type override was ignored for {name}")
             savings[name] = int(old.n_bytes - new.n_bytes)
+        # A byte change outside the intervention would confound the quality measurement.
         elif old.tensor_type != new.tensor_type or not np.array_equal(old.data.view(np.uint8), new.data.view(np.uint8)):
             raise ValueError(f"probe unexpectedly changed {name}")
     return savings

@@ -28,6 +28,7 @@ CpuCapabilities cpu_capabilities() {
         return cpu;
     }
     cpu.sse = (d & bit_SSE) != 0;
+    // The CPU feature flags need the OS register-state check before AVX is usable.
     std::uint32_t xcr0 = 0;
     if (c & bit_OSXSAVE) {
         unsigned int high{};
@@ -66,6 +67,7 @@ std::vector<float> CpuBackend::matvec(const GgufModel& model, const Tensor& matr
         throw std::runtime_error("thread count is outside GGML's supported range");
     }
 
+    // A quantized dot product may also need to pack the F32 input into a block format.
     const auto* traits = ggml_get_type_traits_cpu(matrix.type);
     if (!traits->vec_dot ||
         (traits->vec_dot_type != GGML_TYPE_F32 &&
@@ -96,6 +98,7 @@ std::vector<float> CpuBackend::matvec(const GgufModel& model, const Tensor& matr
         throw std::runtime_error("cannot allocate GGML CPU tensors");
     }
 
+    // Copy packed weights directly into the backend buffer with one reusable page.
     std::vector<std::byte> page(1024 * 1024);
     for (std::uint64_t offset = 0; offset < matrix.bytes;) {
         const auto count = static_cast<std::size_t>(

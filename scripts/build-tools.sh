@@ -12,6 +12,7 @@ if [[ ! -e "$source_dir" ]]; then
     git init "$source_dir"
     git -C "$source_dir" remote add origin "$repository"
 fi
+# Git can walk up to the TensoTrim checkout if the tools directory has no repository.
 if [[ "$(git -C "$source_dir" rev-parse --show-toplevel)" != "$source_dir" ]]; then
     echo "Expected a dedicated llama.cpp checkout at $source_dir" >&2
     exit 1

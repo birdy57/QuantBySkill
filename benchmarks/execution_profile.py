@@ -54,6 +54,7 @@ class ExecutionProfile:
         return cls(json.loads(path.read_text()), scope)
 
     def cost(self, name, tensor_type):
+        # A per-tensor rule overrides the codec default.
         return self.rules.get((name, tensor_type), self.rules.get((None, tensor_type)))
 
     def permits(self, name, tensor_type):

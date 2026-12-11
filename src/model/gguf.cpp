@@ -53,6 +53,7 @@ GgufModel::GgufModel(const std::filesystem::path& path) : state_(std::make_uniqu
     if constexpr (std::endian::native != std::endian::little) {
         throw std::runtime_error("this GGUF adapter requires a little-endian host");
     }
+    // Ask GGML for tensor descriptors only. The weight data is read on demand.
     ggml_context* descriptors = nullptr;
     state_->header.reset(gguf_init_from_file_ptr(state_->file.get(), {true, &descriptors}));
     const std::unique_ptr<ggml_context, decltype(&ggml_free)> descriptor_owner(descriptors, ggml_free);
@@ -66,6 +67,7 @@ GgufModel::GgufModel(const std::filesystem::path& path) : state_(std::make_uniqu
     if (tensor_count > 0 && data_offset > size()) {
         throw std::runtime_error("truncated GGUF header padding");
     }
+    // Check offsets against the data section before forming absolute file offsets.
     auto* layout = descriptors ? ggml_get_first_tensor(descriptors) : nullptr;
     for (std::int64_t i = 0; i < tensor_count; ++i) {
         const auto* name = gguf_get_tensor_name(header, i);
@@ -110,6 +112,7 @@ void GgufModel::read(std::uint64_t offset, std::span<std::byte> destination) con
     if (offset > size() || destination.size() > size() - offset) {
         throw std::runtime_error("read outside the GGUF file");
     }
+    // pread leaves the FILE cursor alone, including after a partial read.
     const int fd = fileno(state_->file.get());
     while (!destination.empty()) {
         const auto request = std::min(destination.size(),
@@ -127,6 +130,7 @@ void GgufModel::read(std::uint64_t offset, std::span<std::byte> destination) con
 }
 
 void GgufModel::check_unchanged() const {
+    // Check the open descriptor for changes to the file we actually read.
     const auto current = file_info(state_->file.get());
     const auto& original = state_->identity;
 #ifdef __APPLE__

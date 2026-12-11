@@ -36,6 +36,7 @@ std::unordered_map<std::string, ActivationEnergy> read_dense_imatrix(
         if (!std::isfinite(count) || count < 1 || count >= 0x1p64 || std::trunc(count) != count) {
             throw std::runtime_error("invalid iMatrix observation count: " + name);
         }
+        // The collector stores sums of squares. Scoring uses mean energy per input channel.
         std::vector<float> values(static_cast<std::size_t>(sum.elements));
         imatrix.read(sum.offset, std::as_writable_bytes(std::span(values)));
         for (auto& value : values) {

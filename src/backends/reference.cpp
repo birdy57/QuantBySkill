@@ -13,6 +13,7 @@ std::vector<double> ReferenceBackend::matvec(const GgufModel& model, const Tenso
     }
     const auto* traits = ggml_get_type_traits(matrix.type);
     const auto block = static_cast<std::size_t>(traits->blck_size);
+    // Tile on block boundaries and accumulate with the original input in double precision.
     const auto tile = std::min(input.size(), (16384 / block) * block);
     const auto row_bytes = input.size() / block * traits->type_size;
     std::vector<std::byte> encoded(tile / block * traits->type_size);
