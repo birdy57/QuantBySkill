@@ -1,8 +1,10 @@
-# QuantBySkill
+# QuantBySkill by Connectiva
 
 [Français](README.fr.md) · [Benchmark catalog](docs/BENCHMARKS.md) · [Scientific documentation](docs/SCIENCE.md) · [Reproduction guide](docs/REPRODUCTION.md)
 
 **Adaptive GGUF compression with selective capability preservation.** QuantBySkill searches for a quantized model within a file-size budget. Supply examples from a domain to prioritize capabilities the model already has, such as medical knowledge, technical reading or tool use. The compressor changes quantization and precision allocation without fine-tuning the original weights.
+
+Developed by **Stéphane Guth**.
 
 ## Tests and results
 

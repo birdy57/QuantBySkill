@@ -1,8 +1,10 @@
-# QuantBySkill
+# QuantBySkill by Connectiva
 
 [English](README.md) · [Catalogue des bancs](docs/BENCHMARKS.fr.md) · [Documentation scientifique](docs/SCIENCE.fr.md) · [Guide de reproduction](docs/REPRODUCTION.fr.md)
 
 **Compression GGUF adaptative avec préservation sélective des compétences.** QuantBySkill recherche un modèle quantifié sous un plafond d’octets. Fournis des exemples d’un domaine pour privilégier des capacités déjà acquises par le modèle, comme les connaissances médicales, la lecture technique ou l’utilisation d’outils. Le compresseur ajuste la quantification et la répartition des bits, sans fine-tuning des poids d’origine.
+
+Développé par **Stéphane Guth**.
 
 ## Tests et résultats
 
