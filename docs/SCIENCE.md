@@ -1,6 +1,6 @@
 # TensoTrim scientific documentation
 
-[Version française](SCIENCE.fr.md) · [CPU reproduction](REPRODUCTION.md) · [Primary references](../research/bibliography/references.json)
+[Version française](SCIENCE.fr.md) · [Benchmark catalog](BENCHMARKS.md) · [CPU reproduction](REPRODUCTION.md) · [Primary references](../research/bibliography/references.json)
 
 ## Selective capability preservation
 

@@ -1,6 +1,6 @@
 # TensoTrim
 
-[English](README.md) · [Documentation scientifique](docs/SCIENCE.fr.md) · [Guide de reproduction](docs/REPRODUCTION.fr.md)
+[English](README.md) · [Catalogue des bancs](docs/BENCHMARKS.fr.md) · [Documentation scientifique](docs/SCIENCE.fr.md) · [Guide de reproduction](docs/REPRODUCTION.fr.md)
 
 **Compression GGUF adaptative avec préservation sélective des compétences.** TensoTrim recherche un modèle quantifié sous un plafond d’octets. Fournis des exemples d’un domaine pour privilégier des capacités déjà acquises par le modèle, comme les connaissances médicales, la lecture technique ou l’utilisation d’outils. Le compresseur ajuste la quantification et la répartition des bits, sans fine-tuning des poids d’origine.
 
@@ -16,8 +16,12 @@
 | **Connaissances médicales sur Qwen3-14B** | **60,65 % contre 51,25 %** sur 799 questions bilingues, soit **+9,40 points** (IC à 95 % **[6,90 à 11,93]**) | Même taille GGUF et même VRAM. Les critères de compétences générales restaient ouverts. |
 | **Utilisation d’outils avec Qwen3-14B G20 ciblé** | **198/240 contre 146/240** réussites strictes face à G20 natif | Même taille GGUF. Le ciblé consomme 158 Mio de VRAM de plus et échoue au garde-fou d’autorisation avec 17 trajectoires comportant une proposition interdite. |
 | **Qwen3-1.7B Q8_0 universel** | **−17,2 % de KL sur C4 anglais** et **−16,7 % sur Wikipédia français** | Même taille GGUF et même effort de calibration que la référence locale. La non-infériorité de perplexité reste indémontrée. |
+| **Audit MCP face à xLAM-2-3B fine-tuné** | **64/64 contre 15/64** réussites strictes pour Qwen3-14B F-agent | 6 082 contre 6 502 Mio de VRAM sur RTX 4090. xLAM reste plus rapide en prefill. |
+| **Qwen3-1.7B IQ4_XS T** | **5,52 % de stockage** et **50 Mio de VRAM** économisés face à IQ4_NL | OpenBookQA, BoolQ et GSM8K ont été mesurés. Le prefill et certaines tâches bloquent la qualification. |
 
 Les résultats sur tâches ci-dessus utilisent des recettes de recherche. Les modes métier publics utilisent la calibration guidée par corpus et la précision mixte, avec un corpus distinct pour la confirmation. [Protocoles, résultats et limites](docs/SCIENCE.fr.md)
+
+**Au-delà de ce tableau.** Le catalogue recense **45 rapports de mesures historiques**, dont des comparaisons CPU et CUDA, des mesures de prefill et de génération, des ablations de calibration et des essais qui n’ont pas franchi les critères de qualification. [Consulter les bancs](docs/BENCHMARKS.fr.md)
 
 ## Fonctionnement de la compression
 

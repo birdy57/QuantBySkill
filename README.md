@@ -1,6 +1,6 @@
 # TensoTrim
 
-[Français](README.fr.md) · [Scientific documentation](docs/SCIENCE.md) · [Reproduction guide](docs/REPRODUCTION.md)
+[Français](README.fr.md) · [Benchmark catalog](docs/BENCHMARKS.md) · [Scientific documentation](docs/SCIENCE.md) · [Reproduction guide](docs/REPRODUCTION.md)
 
 **Adaptive GGUF compression with selective capability preservation.** TensoTrim searches for a quantized model within a file-size budget. Supply examples from a domain to prioritize capabilities the model already has, such as medical knowledge, technical reading or tool use. The compressor changes quantization and precision allocation without fine-tuning the original weights.
 
@@ -16,8 +16,12 @@
 | **Medical knowledge on Qwen3-14B** | **60.65% vs 51.25%** on 799 bilingual questions, a gain of **9.40 points** (95% CI **[6.90, 11.93]**) | Same GGUF size and VRAM. General capability criteria remained open. |
 | **G20 targeted tool use on Qwen3-14B** | **198/240 vs 146/240** strict successes against native G20 | Same GGUF size. The targeted recipe used 158 MiB more VRAM and failed the authorization gate with 17 trajectories containing a forbidden proposal. |
 | **Universal Qwen3-1.7B Q8_0** | **17.2% lower KL on English C4** and **16.7% lower on French Wikipedia** | Same GGUF size and calibration effort as the local reference. Perplexity non-inferiority was not established. |
+| **MCP audit against fine-tuned xLAM-2-3B** | **64/64 vs 15/64** strict successes for Qwen3-14B F-agent | 6,082 vs 6,502 MiB of VRAM on RTX 4090. xLAM has faster prefill. |
+| **Qwen3-1.7B IQ4_XS T** | **5.52% less storage** and **50 MiB less VRAM** against IQ4_NL | OpenBookQA, BoolQ and GSM8K were measured. Prefill and some task tests block qualification. |
 
 The task results above use research recipes. The public domain modes use corpus-guided calibration and mixed precision, with a separate confirmation corpus. [Scientific protocols, evidence and limits](docs/SCIENCE.md)
+
+**Beyond this table.** The catalog covers **45 archived measurement reports**, including CPU and CUDA comparisons, prefill and generation, calibration ablations, and results below the qualification thresholds. [Browse the benchmarks](docs/BENCHMARKS.md)
 
 ## How compression works
 

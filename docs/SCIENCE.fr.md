@@ -1,6 +1,6 @@
 # Documentation scientifique de TensoTrim
 
-[English version](SCIENCE.md) · [Reproduction CPU](REPRODUCTION.fr.md) · [Références primaires](../research/bibliography/references.json)
+[English version](SCIENCE.md) · [Catalogue des bancs](BENCHMARKS.fr.md) · [Reproduction CPU](REPRODUCTION.fr.md) · [Références primaires](../research/bibliography/references.json)
 
 ## Préservation sélective des compétences
 
