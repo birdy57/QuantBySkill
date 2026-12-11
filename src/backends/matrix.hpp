@@ -1,11 +1,11 @@
 #pragma once
 
-#include "tensotrim/gguf.hpp"
+#include "quantbyskill/gguf.hpp"
 
 #include <cmath>
 #include <stdexcept>
 
-namespace tensotrim {
+namespace quantbyskill {
 
 inline void validate_matvec(const Tensor& matrix, std::span<const float> input) {
     if (matrix.shape.size() != 2 || static_cast<std::uint64_t>(matrix.shape.front()) != input.size()) {
@@ -18,4 +18,4 @@ inline void validate_matvec(const Tensor& matrix, std::span<const float> input) 
     }
 }
 
-}  // namespace tensotrim
+}  // namespace quantbyskill

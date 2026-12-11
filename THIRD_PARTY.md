@@ -1,10 +1,10 @@
 # Third-party components and data
 
-The original TensoTrim source and documentation are licensed under GPL-3.0-only. The checkout builds dependencies from their respective upstream sources.
+The original QuantBySkill source and documentation are licensed under GPL-3.0-only. The checkout builds dependencies from their respective upstream sources.
 
 | Component | Pin or requirement | Upstream license and source |
 | --- | --- | --- |
-| GGML built into TensoTrim | llama.cpp commit `25eec6f32713886390debe9b03785aa82f015ce3` | [MIT](https://github.com/ggml-org/llama.cpp/blob/25eec6f32713886390debe9b03785aa82f015ce3/LICENSE) |
+| GGML built into QuantBySkill | llama.cpp commit `25eec6f32713886390debe9b03785aa82f015ce3` | [MIT](https://github.com/ggml-org/llama.cpp/blob/25eec6f32713886390debe9b03785aa82f015ce3/LICENSE) |
 | llama.cpp command-line tools | commit `4066b9d406ec1dd4f82809cd735f515adca607ce` | [MIT](https://github.com/ggml-org/llama.cpp/blob/4066b9d406ec1dd4f82809cd735f515adca607ce/LICENSE) |
 | OpenSSL Crypto | system version 3.0 or later | [Apache-2.0 for OpenSSL 3](https://openssl-library.org/source/license/) |
 | GGUF Python | 0.19.0 | [MIT](https://github.com/ggml-org/llama.cpp/blob/4066b9d406ec1dd4f82809cd735f515adca607ce/LICENSE) |

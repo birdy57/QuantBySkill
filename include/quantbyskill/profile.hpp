@@ -1,10 +1,10 @@
 #pragma once
 
-#include "tensotrim/gguf.hpp"
+#include "quantbyskill/gguf.hpp"
 
 #include <optional>
 
-namespace tensotrim {
+namespace quantbyskill {
 
 struct WeightStatistics {
     std::uint64_t finite{};
@@ -31,4 +31,4 @@ inline constexpr double outlier_sigma = 6.0;
 
 TensorProfile profile_tensor(const GgufModel& model, const Tensor& tensor);
 
-}  // namespace tensotrim
+}  // namespace quantbyskill

@@ -12,7 +12,7 @@ def prepare(directory):
     # Share this across splits so a repeated paragraph is kept only in the first one.
     seen = set()
     manifest = {}
-    demo = directory / "tensotrim-demo"
+    demo = directory / "quantbyskill-demo"
     for split, name in (("train", "calibration"), ("validation", "selection"), ("test", "holdout")):
         rows = parquet.read_table(directory / f"{split}.parquet", columns=["text"])["text"].to_pylist()
         midpoint = len(rows) // 2

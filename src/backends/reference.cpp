@@ -1,9 +1,9 @@
-#include "tensotrim/backend.hpp"
+#include "quantbyskill/backend.hpp"
 #include "matrix.hpp"
 
 #include <algorithm>
 
-namespace tensotrim {
+namespace quantbyskill {
 
 std::vector<double> ReferenceBackend::matvec(const GgufModel& model, const Tensor& matrix,
                                              std::span<const float> input) const {
@@ -36,4 +36,4 @@ std::vector<double> ReferenceBackend::matvec(const GgufModel& model, const Tenso
     return output;
 }
 
-}  // namespace tensotrim
+}  // namespace quantbyskill

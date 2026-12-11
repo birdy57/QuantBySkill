@@ -1,8 +1,8 @@
-# TensoTrim
+# QuantBySkill
 
 [English](README.md) · [Catalogue des bancs](docs/BENCHMARKS.fr.md) · [Documentation scientifique](docs/SCIENCE.fr.md) · [Guide de reproduction](docs/REPRODUCTION.fr.md)
 
-**Compression GGUF adaptative avec préservation sélective des compétences.** TensoTrim recherche un modèle quantifié sous un plafond d’octets. Fournis des exemples d’un domaine pour privilégier des capacités déjà acquises par le modèle, comme les connaissances médicales, la lecture technique ou l’utilisation d’outils. Le compresseur ajuste la quantification et la répartition des bits, sans fine-tuning des poids d’origine.
+**Compression GGUF adaptative avec préservation sélective des compétences.** QuantBySkill recherche un modèle quantifié sous un plafond d’octets. Fournis des exemples d’un domaine pour privilégier des capacités déjà acquises par le modèle, comme les connaissances médicales, la lecture technique ou l’utilisation d’outils. Le compresseur ajuste la quantification et la répartition des bits, sans fine-tuning des poids d’origine.
 
 ## Tests et résultats
 
@@ -73,4 +73,4 @@ Pour équilibrer fidélité générale et métier, utilise `--mode hybrid` avec 
 
 Le répertoire de sortie contient `model.gguf`, `report.json`, les mesures des candidats et les journaux. Un budget de 5 000 000 000 octets fixe un **plafond de 5 Go sur le fichier**. La VRAM du service comprend aussi le cache KV et les tampons d’inférence. Avec une calibration et un GGUF de référence déjà obtenus, `benchmarks/select_precision.py` accepte `--budget-bytes N --exact-budget`. Les codecs et l’alignement des tenseurs déterminent les tailles réalisables. [Taille exacte et validation](docs/REPRODUCTION.fr.md#taille-exacte)
 
-Le code et la documentation TensoTrim sont sous [GPL-3.0-only](LICENSE). Voir les [notices tierces et la provenance des données](THIRD_PARTY.md) ainsi que le [registre des références](research/bibliography/references.json).
+Le code et la documentation QuantBySkill sont sous [GPL-3.0-only](LICENSE). Voir les [notices tierces et la provenance des données](THIRD_PARTY.md) ainsi que le [registre des références](research/bibliography/references.json).

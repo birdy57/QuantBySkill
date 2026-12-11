@@ -1,10 +1,10 @@
-#include "tensotrim/profile.hpp"
+#include "quantbyskill/profile.hpp"
 
 #include <algorithm>
 #include <array>
 #include <cmath>
 
-namespace tensotrim {
+namespace quantbyskill {
 namespace {
 
 double entropy(const std::array<std::uint64_t, 256>& histogram, std::uint64_t total) {
@@ -140,4 +140,4 @@ TensorProfile profile_tensor(const GgufModel& model, const Tensor& tensor) {
     return result;
 }
 
-}  // namespace tensotrim
+}  // namespace quantbyskill

@@ -217,7 +217,7 @@ class Compression:
     def calibrate(self):
         args = self.args
         collector = args.bin / "llama-imatrix"
-        tools = [collector, self.quantizer, self.perplexity, args.tensotrim]
+        tools = [collector, self.quantizer, self.perplexity, args.quantbyskill]
         self.report["tools"] = {tool.name: dict(path=str(tool), sha256=sha256(tool)) for tool in tools}
         self.execute("llama-version", [self.perplexity, "--version"])
         self.report["llama_version"] = (self.out / "llama-version.log").read_text().strip()
@@ -310,14 +310,14 @@ class Compression:
         args = self.args
         try:
             self.report["profiling_seconds"] = self.execute(
-                "score-weights", [args.tensotrim, "candidates", args.model, self.imatrix], stdout=scores)
+                "score-weights", [args.quantbyskill, "candidates", args.model, self.imatrix], stdout=scores)
             self.report["ggml_revision"] = json.loads(scores.read_text())["ggml_revision"]
         except RECOVERABLE as error:
             self.report["profiling_error"] = str(error)
             return []
 
         def try_objective(objective):
-            name = f"tensotrim-{objective}"
+            name = f"quantbyskill-{objective}"
 
             def make(path):
                 return self.execute(f"export-{name}", [sys.executable, ROOT / "benchmarks/select_precision.py",
@@ -326,7 +326,7 @@ class Compression:
                                     "--log", self.out / f"quantize-{name}.log", "--objective", objective,
                                     "--seconds", args.solver_seconds], stdout=self.out / f"plan-{name}.json")
 
-            return self.candidate(name, "TensoTrim", make, teacher, reference["file_bytes"])
+            return self.candidate(name, "QuantBySkill", make, teacher, reference["file_bytes"])
 
         return [try_objective(objective) for objective in ("activation", "weight")]
 
@@ -458,7 +458,7 @@ class Compression:
         path = self.out / winner["file"]
         if sha256(path) != winner["sha256"]:
             raise ValueError(f"selected GGUF changed during evaluation: {path}")
-        self.execute("validate-model", [self.args.tensotrim, "validate", path])
+        self.execute("validate-model", [self.args.quantbyskill, "validate", path])
         if self.args.bench:
             self.benchmark(winner)
         return winner
@@ -484,8 +484,8 @@ def main():
     parser.add_argument("--priority-windows", type=int, help="defaults to three times --windows")
     parser.add_argument("--max-bytes", type=int, required=True)
     parser.add_argument("--bin", type=Path, required=True, help="directory containing the local llama.cpp tools")
-    parser.add_argument("--tensotrim", "--neural", type=Path, default=ROOT / "build/native/tensotrim",
-                        help="path to the TensoTrim C++ executable")
+    parser.add_argument("--quantbyskill", "--neural", type=Path, default=ROOT / "build/native/quantbyskill",
+                        help="path to the QuantBySkill C++ executable")
     parser.add_argument("--presets", nargs="*", default=DEFAULT_PRESETS)
     parser.add_argument("--objective", choices=("quality", "size"), default="quality")
     parser.add_argument("--context", type=int, default=512)
@@ -518,7 +518,7 @@ def main():
     args.presets = tuple(dict.fromkeys(value.upper() for value in args.presets))
     if any(not re.fullmatch(r"[A-Z0-9_]+", preset) or preset == "ADAPTIVE" for preset in args.presets):
         parser.error("use preset names such as Q4_K_M or IQ3_S")
-    for name in ("model", "calibration", "selection", "holdout", "bin", "tensotrim"):
+    for name in ("model", "calibration", "selection", "holdout", "bin", "quantbyskill"):
         setattr(args, name, getattr(args, name).resolve())
     if args.official_model:
         args.official_model = args.official_model.resolve()

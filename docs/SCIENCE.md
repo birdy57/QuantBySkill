@@ -1,10 +1,10 @@
-# TensoTrim scientific documentation
+# QuantBySkill scientific documentation
 
 [Version française](SCIENCE.fr.md) · [Benchmark catalog](BENCHMARKS.md) · [CPU reproduction](REPRODUCTION.md) · [Primary references](../research/bibliography/references.json)
 
 ## Selective capability preservation
 
-TensoTrim asks how to spend a fixed quantization budget to preserve capabilities a pretrained model already has. Calibration samples characterize the intended workload. A precision allocator can assign more expensive encodings to some tensors and cheaper ones to others. The resulting GGUF is checked for its serialized byte count, metadata and tensor types. The original weights remain frozen. This release's compressor uses existing GGML quantization types and llama.cpp inference.
+QuantBySkill asks how to spend a fixed quantization budget to preserve capabilities a pretrained model already has. Calibration samples characterize the intended workload. A precision allocator can assign more expensive encodings to some tensors and cheaper ones to others. The resulting GGUF is checked for its serialized byte count, metadata and tensor types. The original weights remain frozen. This release's compressor uses existing GGML quantization types and llama.cpp inference.
 
 The public pipeline computes an iMatrix from representative text, fits or compares native recipes and proposes tensor-level mixed precision using weight reconstruction or activation-weighted scores. The general mode uses a general corpus. The specialized mode uses a domain corpus and ranks for domain fidelity. The hybrid mode mixes calibration statistics and weights general and domain fidelity. A separate holdout checks the challenger against a calibrated native reference. The pipeline can return that reference. Layer or projection profiles obtained from operational tasks and the historical recipes below were evaluated with separate research scripts.
 
@@ -19,7 +19,7 @@ The research distinguishes reconstruction error from operator error, full-model 
 
 ### Milestone 02 — Medical knowledge and the IQ4_XS storage frontier
 
-- **Medical Qwen3-14B.** On 799 French and English questions previously unused in TensoTrim (319 FR, 480 EN), each evaluated in two answer orders, combined medical calibration and differential allocation improved the balanced score from **51.25% to 60.65%**. The gain was **9.40 percentage points**, with a 95% confidence interval of **[6.90, 11.93]**. The two GGUFs are **4,691,589,344 bytes** and used **4,964 MiB** on the RTX 4090. The ablation attributed **+6.89 points** to calibration alone and measured **+2.51 points** from adding allocation after calibration. The general capability criteria remained open. The benchmark measures question answering under a fixed evaluation protocol. Clinical validation would require separate evidence.
+- **Medical Qwen3-14B.** On 799 French and English questions previously unused in QuantBySkill (319 FR, 480 EN), each evaluated in two answer orders, combined medical calibration and differential allocation improved the balanced score from **51.25% to 60.65%**. The gain was **9.40 percentage points**, with a 95% confidence interval of **[6.90, 11.93]**. The two GGUFs are **4,691,589,344 bytes** and used **4,964 MiB** on the RTX 4090. The ablation attributed **+6.89 points** to calibration alone and measured **+2.51 points** from adding allocation after calibration. The general capability criteria remained open. The benchmark measures question answering under a fixed evaluation protocol. Clinical validation would require separate evidence.
 - **IQ4_XS T.** The Qwen3-1.7B candidate moved from **974,200,864** to **920,436,768 bytes** against IQ4_NL, a **5.52% storage reduction**. The smaller representation accounts for the byte saving. The subsequent short scale and index optimization is a separate fidelity intervention. Qualification remained blocked by prefill and some functional tests. Larger-model transfers had their own perplexity, reasoning or speed limits. These are storage-frontier results.
 
 ### G20 and the conditional-decision campaign
@@ -36,7 +36,7 @@ The comparison uses 64 synthetic French tickets across 16 incident families, wit
 | --- | ---: | ---: | ---: | ---: | ---: |
 | OVH original BF16 | 24/32 | 21/32 | **45/64** | 13,594,188,096 | 13,176 MiB |
 | OVH official Q8_0 safe2 | 19/32 | 21/32 | 40/64 | 6,876,038,592 | 6,984 MiB |
-| TensoTrim research mixed Q4 | 22/32 | 23/32 | **45/64** | 4,652,688,064 | 5,386 MiB |
+| QuantBySkill research mixed Q4 | 22/32 | 23/32 | **45/64** | 4,652,688,064 | 5,386 MiB |
 
 The Q4 starts from the official BF16 weights and uses a general French and English importance matrix. Its Q4_K_M-based recipe uses IQ4_NL for the expert up-projections, Q4_K for the output and BF16 for selected projections. The official safe2 recipe also starts at BF16. [OVH GGUF release](https://huggingface.co/OVHaiLLM/Olala-v1.0-mini-7A1B-GGUF) · [OVH quantization guide](https://github.com/OVHai-LLM/llama.cpp/blob/7c8d1e7d9b1fa76ec29b5cbe11db19c360a6007a/docs/olala.md)
 
@@ -48,7 +48,7 @@ The three-way result comes from the research snapshot at commit `02bf00f`, under
 
 ## Relation to prior work
 
-| Prior work | Relation to TensoTrim |
+| Prior work | Relation to QuantBySkill |
 | --- | --- |
 | [GGML and llama.cpp](https://github.com/ggml-org/llama.cpp) | Provide the GGUF quantization codecs, calibration tooling and inference kernels. The integrated GGML revision and the comparison runtime are pinned separately. |
 | [GPTQ](https://arxiv.org/abs/2210.17323) and [AWQ](https://arxiv.org/abs/2306.00978) | Establish approaches to post-training and activation-aware quantization. The public pipeline uses a local diagonal activation proxy for ranking. |

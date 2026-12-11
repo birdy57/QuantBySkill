@@ -1,6 +1,6 @@
 # Prototype .nprof
 
-Version expérimentale 1. Un profil est un fichier UTF-8 JSON Lines. La première ligne est un enregistrement `header`, suivi d’un enregistrement `tensor` par tenseur et d’un enregistrement final `complete`. Vérifier le code de sortie de `tensotrim profile` et la présence du marqueur final. Le compteur du marqueur doit être identique au nombre de lignes `tensor` et à `header.tensor_count`.
+Version expérimentale 1. Un profil est un fichier UTF-8 JSON Lines. La première ligne est un enregistrement `header`, suivi d’un enregistrement `tensor` par tenseur et d’un enregistrement final `complete`. Vérifier le code de sortie de `quantbyskill profile` et la présence du marqueur final. Le compteur du marqueur doit être identique au nombre de lignes `tensor` et à `header.tensor_count`.
 
 | Champ | Sens |
 | --- | --- |
@@ -18,6 +18,6 @@ La moyenne et la variance de population utilisent Welford en double précision s
 
 Le périmètre est un fichier ou un shard. Le prototype est séquentiel. Un futur index associera l’identité de modèle, le tenseur et des plages de blocs fixes à des positions dans un profil. Tester le coût de lecture partielle, l’ajout de statistiques, la fusion de partitions et la taille sur plusieurs millions de blocs avant de retenir un format binaire.
 
-Le manifeste JSON de `tensotrim candidates` lie les scores locaux à une iMatrix dense et aux poids d’origine par SHA-256. Le profil de [sondage en inférence](../benchmarks/probe_tensor_sensitivity.py) porte en plus l’identité du GGUF perturbé de référence, du corpus, le type source, le type essayé et les métriques par changement. Ces sorties expérimentales ont leur propre schéma versionné. Elles fournissent des données pour la prochaine extension de `.nprof`.
+Le manifeste JSON de `quantbyskill candidates` lie les scores locaux à une iMatrix dense et aux poids d’origine par SHA-256. Le profil de [sondage en inférence](../benchmarks/probe_tensor_sensitivity.py) porte en plus l’identité du GGUF perturbé de référence, du corpus, le type source, le type essayé et les métriques par changement. Ces sorties expérimentales ont leur propre schéma versionné. Elles fournissent des données pour la prochaine extension de `.nprof`.
 
 L’expérience sur le Gram d’activations conserve un compte et un triangle F64 par tenseur dans un profil compagnon, avec les SHA‑256 du modèle, des archives et des textes dans un manifeste. Pour étendre la collecte, mesurer le coût de profils par blocs et la stabilité entre corpus avant de choisir leur indexation. [Contexte scientifique](SCIENCE.fr.md)

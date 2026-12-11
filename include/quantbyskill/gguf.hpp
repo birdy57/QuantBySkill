@@ -13,7 +13,7 @@
 
 struct gguf_context;
 
-namespace tensotrim {
+namespace quantbyskill {
 
 struct Tensor {
     std::string name;
@@ -45,4 +45,4 @@ private:
 bool can_decode(ggml_type type);
 void decode(ggml_type type, std::span<const std::byte> encoded, std::span<float> output);
 
-}  // namespace tensotrim
+}  // namespace quantbyskill

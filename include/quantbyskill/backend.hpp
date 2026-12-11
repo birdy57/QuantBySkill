@@ -1,8 +1,8 @@
 #pragma once
 
-#include "tensotrim/gguf.hpp"
+#include "quantbyskill/gguf.hpp"
 
-namespace tensotrim {
+namespace quantbyskill {
 
 struct CpuCapabilities {
     bool sse{};
@@ -33,4 +33,4 @@ public:
                               std::span<const float> input, int threads) const;
 };
 
-}  // namespace tensotrim
+}  // namespace quantbyskill

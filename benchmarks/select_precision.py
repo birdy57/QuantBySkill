@@ -250,7 +250,7 @@ def export(args, source, baseline_reader, baseline, metadata, allocation, fixed_
     if args.output.exists() or args.output.is_symlink():
         raise ValueError(f"output already exists: {args.output}")
 
-    with tempfile.TemporaryDirectory(prefix=".tensotrim-", dir=args.output.parent) as directory:
+    with tempfile.TemporaryDirectory(prefix=".quantbyskill-", dir=args.output.parent) as directory:
         staged = Path(directory) / "model.gguf"
         overrides = Path(directory) / "types.txt"
         write_types(overrides, {o.name: o.tensor_type for o in allocation

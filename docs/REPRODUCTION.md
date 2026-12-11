@@ -2,7 +2,7 @@
 
 [Version française](REPRODUCTION.fr.md) · [Scientific documentation](SCIENCE.md)
 
-This example compares the selected TensoTrim GGUF and its calibrated native llama.cpp reference on the same held-out text. It checks all three modes using a small model and a **106,000,000-byte** ceiling. The example domain is a separate subset of WikiText-2 for testing the interface. An application-specific capability study needs an application corpus and independent functional tasks.
+This example compares the selected QuantBySkill GGUF and its calibrated native llama.cpp reference on the same held-out text. It checks all three modes using a small model and a **106,000,000-byte** ceiling. The example domain is a separate subset of WikiText-2 for testing the interface. An application-specific capability study needs an application corpus and independent functional tasks.
 
 ## Build and obtain the inputs
 
@@ -26,13 +26,13 @@ The example verifies the [upstream files](../scripts/smollm2-inputs.sha256) and 
 
 | Input | Pin |
 | --- | --- |
-| GGML compiled with TensoTrim | `25eec6f32713886390debe9b03785aa82f015ce3` |
+| GGML compiled with QuantBySkill | `25eec6f32713886390debe9b03785aa82f015ce3` |
 | llama.cpp CPU tools and HF converter | `4066b9d406ec1dd4f82809cd735f515adca607ce` |
 | [SmolLM2-135M source](https://huggingface.co/HuggingFaceTB/SmolLM2-135M/tree/93efa2f097d58c2a74874c7e644dbc9b0cee75a2) | `93efa2f097d58c2a74874c7e644dbc9b0cee75a2` |
 | [WikiText-2 raw](https://huggingface.co/datasets/Salesforce/wikitext/tree/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1) | `b08601e04326c79dfdd32d625aee71d232d685c3` |
 | Converted BF16 GGUF, SHA-256 | `95a3ac4dda6eb8e0fa97c0bf61783051cccf337a23ffcaf1ea054a08d7019da5` |
 
-For a local GGML checkout at its pinned revision, pass its path to CMake as `-DTENSOTRIM_LLAMA_SOURCE=/path/to/checkout`. For CUDA, build the comparison tools at the same llama.cpp revision with `GGML_CUDA=ON`, then pass their directory with `--bin` and choose the number of GPU layers with `--gpu-layers`. The release test below uses CPU inference.
+For a local GGML checkout at its pinned revision, pass its path to CMake as `-DQUANTBYSKILL_LLAMA_SOURCE=/path/to/checkout`. For CUDA, build the comparison tools at the same llama.cpp revision with `GGML_CUDA=ON`, then pass their directory with `--bin` and choose the number of GPU layers with `--gpu-layers`. The release test below uses CPU inference.
 
 ## Run and read the comparison
 
@@ -42,7 +42,7 @@ ctest --test-dir build/native --output-on-failure
 scripts/verify-smollm2.sh results/smollm2-release
 ```
 
-Choose a fresh result directory when repeating the benchmark. The script uses eight calibration windows and eight evaluation windows per split, each at context 128, and tests the native byte-targeted and Q4_K_M recipes plus TensoTrim challengers. Set `TENSOTRIM_THREADS` to change the CPU thread count. Each JSON report records the requested and selected modes, the calibrated native reference, the final size, the held-out KL and perplexity, and the decision. A fallback to the calibrated native reference is a valid outcome. The final JSON printed by the script puts the selected and native measurements side by side.
+Choose a fresh result directory when repeating the benchmark. The script uses eight calibration windows and eight evaluation windows per split, each at context 128, and tests the native byte-targeted and Q4_K_M recipes plus QuantBySkill challengers. Set `QUANTBYSKILL_THREADS` to change the CPU thread count. Each JSON report records the requested and selected modes, the calibrated native reference, the final size, the held-out KL and perplexity, and the decision. A fallback to the calibrated native reference is a valid outcome. The final JSON printed by the script puts the selected and native measurements side by side.
 
 The optional `--bench` flag on the compression command reports prefill, generation and host RSS using `llama-bench`. The per-call evaluation duration in the JSON report serves a different purpose. A byte ceiling limits serialized GGUF size. A VRAM target requires separate runtime measurements at the intended context and concurrency.
 
@@ -60,7 +60,7 @@ budget=$(stat -c '%s' "$baseline")
   "$run/imatrix.gguf" "$baseline" results/exact-example.gguf \
   --quantizer build/llama-cpu/bin/llama-quantize \
   --log results/exact-example.log --budget-bytes "$budget" --exact-budget
-build/native/tensotrim validate results/exact-example.gguf
+build/native/quantbyskill validate results/exact-example.gguf
 ```
 
 This step verifies the GGUF metadata, tensor types and byte count. Quality claims on a new exact-size recipe require a separate held-out comparison. The reproduction script checks that the full compressor rejects a one-byte ceiling and returns a report without a published model.

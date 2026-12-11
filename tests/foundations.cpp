@@ -1,6 +1,6 @@
-#include "tensotrim/backend.hpp"
-#include "tensotrim/profile.hpp"
-#include "tensotrim/score.hpp"
+#include "quantbyskill/backend.hpp"
+#include "quantbyskill/profile.hpp"
+#include "quantbyskill/score.hpp"
 
 #include <gguf.h>
 
@@ -18,7 +18,7 @@ void require(bool condition, const char* message) {
 }
 
 struct TestDirectory {
-    char path[32] = "/tmp/tensotrim-test-XXXXXX";
+    char path[32] = "/tmp/quantbyskill-test-XXXXXX";
 
     TestDirectory() {
         require(mkdtemp(path) != nullptr, "cannot create test directory");
@@ -57,9 +57,9 @@ void test_quantized_matvec(const std::filesystem::path& path) {
     }
     require(gguf_write_to_file(gguf.get(), path.c_str(), false), "cannot write fixture");
 
-    const tensotrim::GgufModel model(path);
+    const quantbyskill::GgufModel model(path);
     require(model.tensors().size() == 4, "missing tensors");
-    const auto scores = tensotrim::score_tensor(model, model.tensor("original"));
+    const auto scores = quantbyskill::score_tensor(model, model.tensor("original"));
     require(scores.size() == 5, "wrong codec candidates");
     require(scores[1].type == GGML_TYPE_Q4_K && scores[1].bytes == rows * 144, "wrong Q4_K payload size");
     require(scores[4].type == GGML_TYPE_Q8_0 && scores[4].bytes == rows * 8 * 34, "wrong Q8_0 payload size");
@@ -69,12 +69,12 @@ void test_quantized_matvec(const std::filesystem::path& path) {
     }
     std::vector<float> input(columns, 1.0F);
     for (const auto& matrix : model.tensors().subspan(1)) {
-        const auto profile = tensotrim::profile_tensor(model, matrix);
+        const auto profile = quantbyskill::profile_tensor(model, matrix);
         require(profile.weights && profile.weights->finite == columns * rows, "wrong decoded count");
         require(profile.stored_exponents.empty(), "quantized blocks have no raw exponent histogram");
         require(std::abs(profile.weights->mean - 0.5) < 0.002, "wrong decoded mean");
-        const auto reference = tensotrim::ReferenceBackend{}.matvec(model, matrix, input);
-        const auto actual = tensotrim::CpuBackend{}.matvec(model, matrix, input, 2);
+        const auto reference = quantbyskill::ReferenceBackend{}.matvec(model, matrix, input);
+        const auto actual = quantbyskill::CpuBackend{}.matvec(model, matrix, input, 2);
         require(actual.size() == rows && reference.size() == rows, "wrong matvec dimensions");
         for (std::size_t i = 0; i < actual.size(); ++i) {
             require(std::abs(reference[i] - 128) < 0.5, "decoded dot differs from independent oracle");

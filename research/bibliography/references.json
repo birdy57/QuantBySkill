@@ -1489,7 +1489,7 @@
     },
     {
       "key": "nz_scale_transfer",
-      "title": "TensoTrim, ajustement des échelles des blocs K et IQ",
+      "title": "QuantBySkill, ajustement des échelles des blocs K et IQ",
       "path": "experiments/consolidation/refit_scales.py",
       "base_revision": "25eec6f32713886390debe9b03785aa82f015ce3",
       "base_license": "MIT (dispositions GGML), pilote local",
@@ -1507,7 +1507,7 @@
     },
     {
       "key": "nz_q8_refit",
-      "title": "TensoTrim, ajustement des échelles Q8_0 à taille exacte",
+      "title": "QuantBySkill, ajustement des échelles Q8_0 à taille exacte",
       "path": "experiments/consolidation/refit_q8.py",
       "base_revision": "25eec6f32713886390debe9b03785aa82f015ce3",
       "base_license": "MIT (format et noyaux GGML)",
@@ -1534,7 +1534,7 @@
     },
     {
       "key": "nz_small_vq",
-      "title": "TensoTrim, 8- and 16-entry vector codebooks and full-model selection",
+      "title": "QuantBySkill, 8- and 16-entry vector codebooks and full-model selection",
       "path": "experiments/model_wide",
       "base_revision": "e79a896ed6656fe4ed06193d42d004e7d0bbdbb2",
       "base_license": "Apache-2.0 (AQLM)",
@@ -1543,7 +1543,7 @@
     },
     {
       "key": "nz_activation_gram",
-      "title": "TensoTrim, CPU activation Gram and fixed-budget refinement allocation",
+      "title": "QuantBySkill, CPU activation Gram and fixed-budget refinement allocation",
       "path": "experiments/activation_gram",
       "base_revision": "4066b9d406ec1dd4f82809cd735f515adca607ce",
       "base_license": "MIT (llama.cpp)",
@@ -1552,7 +1552,7 @@
     },
     {
       "key": "nz_aqlm_prefix",
-      "title": "TensoTrim, additive vector prefixes with per-group refinement",
+      "title": "QuantBySkill, additive vector prefixes with per-group refinement",
       "path": "experiments/region_budget/fit_additive.py",
       "url": "https://github.com/Vahe1994/AQLM/tree/e79a896ed6656fe4ed06193d42d004e7d0bbdbb2",
       "base_revision": "e79a896ed6656fe4ed06193d42d004e7d0bbdbb2",
@@ -1562,7 +1562,7 @@
     },
     {
       "key": "nz_budget_regions",
-      "title": "TensoTrim, experimental physical region budgets",
+      "title": "QuantBySkill, experimental physical region budgets",
       "path": "experiments/region_budget",
       "base_revision": "25eec6f32713886390debe9b03785aa82f015ce3",
       "base_license": "MIT",
@@ -1571,7 +1571,7 @@
     },
     {
       "key": "nz_mix4",
-      "title": "TensoTrim NZ_MIX4, prototype CPU v0",
+      "title": "QuantBySkill NZ_MIX4, prototype CPU v0",
       "path": "experiments/residual_codec",
       "base_revision": "4066b9d406ec1dd4f82809cd735f515adca607ce",
       "base_license": "MIT",
@@ -1580,7 +1580,7 @@
     },
     {
       "key": "nz_q3_r2",
-      "title": "TensoTrim NZ_Q3_R2, prototype CPU v0",
+      "title": "QuantBySkill NZ_Q3_R2, prototype CPU v0",
       "path": "experiments/residual_codec",
       "base_revision": "4066b9d406ec1dd4f82809cd735f515adca607ce",
       "base_license": "MIT",
@@ -1800,7 +1800,7 @@
       "url": "https://arxiv.org/abs/2304.04280",
       "data_revision": "252ac8faf462453974672d9e6569ffa99c358be5",
       "license": "Apache-2.0",
-      "note": "Sous-ensemble français à réponse unique, 319 questions inédites dans TensoTrim avec deux ordres des choix."
+      "note": "Sous-ensemble français à réponse unique, 319 questions inédites dans QuantBySkill avec deux ordres des choix."
     },
     {
       "key": "medqa_usmle_evaluation",

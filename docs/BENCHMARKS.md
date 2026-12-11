@@ -1,4 +1,4 @@
-# TensoTrim benchmark catalog
+# QuantBySkill benchmark catalog
 
 [Français](BENCHMARKS.fr.md) · [Methods and protocols](SCIENCE.md) · [CPU reproduction](REPRODUCTION.md)
 
@@ -8,7 +8,7 @@ The three research snapshots contain **45 measurement reports**. A report can co
 
 | Benchmark | Main measurement | Result and scope |
 | --- | --- | --- |
-| TensoTrim 0.1.0, SmolLM2-135M, WikiText-2 | Generic CPU build, GGUF reader, solver and end-to-end compression | 2 CTest checks and 23 Python tests passed. All three modes retained the calibrated reference at **105,999,904 bytes** under a 106 MB ceiling. The exact-size export gives **105,453,856 bytes** and the one-byte ceiling is rejected. |
+| QuantBySkill 0.1.0, SmolLM2-135M, WikiText-2 | Generic CPU build, GGUF reader, solver and end-to-end compression | 2 CTest checks and 23 Python tests passed. All three modes retained the calibrated reference at **105,999,904 bytes** under a 106 MB ceiling. The exact-size export gives **105,453,856 bytes** and the one-byte ceiling is rejected. |
 | SmolLM2-135M, native CPU methods | Q4_0 and Q4_K_M with and without iMatrix, then llama.cpp byte targeting | At an exact **105,453,856-byte** budget, KL is **0.035557** for calibrated Q4_K_M and **0.023384** for automatic llama.cpp selection. This result belongs to the native reference. |
 | SmolLM2-135M, tensor-level allocation | Weight-error and activation-weighted proxies at a fixed budget | Test holdout KL is **0.025846** for the weight proxy, **0.035557** for calibrated Q4_K_M and **0.023384** for the automatic native reference. The ranking depends on the comparator. |
 | SmolLM2-360M and OPT-125M, error compensation | GPTQ versus round-to-nearest (RTN) with a calibrated GGUF reference | On SmolLM2-360M, GPTQ reduces KL by **26.7%** against RTN with a one-byte size difference. The calibrated GGUF leads this local comparison. |

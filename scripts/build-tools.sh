@@ -12,7 +12,7 @@ if [[ ! -e "$source_dir" ]]; then
     git init "$source_dir"
     git -C "$source_dir" remote add origin "$repository"
 fi
-# Git can walk up to the TensoTrim checkout if the tools directory has no repository.
+# Git can walk up to the QuantBySkill checkout if the tools directory has no repository.
 if [[ "$(git -C "$source_dir" rev-parse --show-toplevel)" != "$source_dir" ]]; then
     echo "Expected a dedicated llama.cpp checkout at $source_dir" >&2
     exit 1
@@ -30,4 +30,4 @@ cmake -S "$source_dir" -B "$build_dir" -G Ninja -DCMAKE_BUILD_TYPE=Release \
     -DGGML_NATIVE=ON -DGGML_CUDA=OFF -DGGML_CCACHE=OFF -DLLAMA_CURL=OFF \
     -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_SERVER=OFF
 cmake --build "$build_dir" --target llama-imatrix llama-quantize llama-perplexity llama-bench \
-    --parallel "${TENSOTRIM_JOBS:-4}"
+    --parallel "${QUANTBYSKILL_JOBS:-4}"

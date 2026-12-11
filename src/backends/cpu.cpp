@@ -1,4 +1,4 @@
-#include "tensotrim/backend.hpp"
+#include "quantbyskill/backend.hpp"
 #include "matrix.hpp"
 
 #include <ggml-alloc.h>
@@ -18,7 +18,7 @@
 #include <sys/auxv.h>
 #endif
 
-namespace tensotrim {
+namespace quantbyskill {
 
 CpuCapabilities cpu_capabilities() {
     CpuCapabilities cpu;
@@ -118,4 +118,4 @@ std::vector<float> CpuBackend::matvec(const GgufModel& model, const Tensor& matr
     return output;
 }
 
-}  // namespace tensotrim
+}  // namespace quantbyskill

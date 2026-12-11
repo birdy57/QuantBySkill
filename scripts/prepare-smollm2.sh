@@ -3,8 +3,8 @@ set -euo pipefail
 
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 cd "$root"
-python_demo=${TENSOTRIM_PYTHON:-"$root/.venv/bin/python"}
-python_convert=${TENSOTRIM_CONVERTER_PYTHON:-"$root/.venv-llama-convert/bin/python"}
+python_demo=${QUANTBYSKILL_PYTHON:-"$root/.venv/bin/python"}
+python_convert=${QUANTBYSKILL_CONVERTER_PYTHON:-"$root/.venv-llama-convert/bin/python"}
 converter="$root/build/llama.cpp/convert_hf_to_gguf.py"
 model_dir=models/smollm2-135m
 corpus_dir=corpora/wikitext-2-raw-v1

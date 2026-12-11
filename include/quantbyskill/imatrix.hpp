@@ -1,10 +1,10 @@
 #pragma once
 
-#include "tensotrim/gguf.hpp"
+#include "quantbyskill/gguf.hpp"
 
 #include <unordered_map>
 
-namespace tensotrim {
+namespace quantbyskill {
 
 struct ActivationEnergy {
     std::uint64_t observations;
@@ -14,4 +14,4 @@ struct ActivationEnergy {
 std::unordered_map<std::string, ActivationEnergy> read_dense_imatrix(
     const GgufModel& model, const GgufModel& imatrix);
 
-}  // namespace tensotrim
+}  // namespace quantbyskill

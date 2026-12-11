@@ -1,10 +1,10 @@
-#include "tensotrim/score.hpp"
+#include "quantbyskill/score.hpp"
 
 #include <algorithm>
 #include <cmath>
 #include <stdexcept>
 
-namespace tensotrim {
+namespace quantbyskill {
 
 std::vector<CodecScore> score_tensor(const GgufModel& model, const Tensor& tensor,
                                     std::span<const ggml_type> types,
@@ -100,4 +100,4 @@ std::vector<CodecScore> score_tensor(const GgufModel& model, const Tensor& tenso
     return scores;
 }
 
-}  // namespace tensotrim
+}  // namespace quantbyskill

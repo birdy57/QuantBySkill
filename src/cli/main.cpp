@@ -1,8 +1,8 @@
-#include "tensotrim/backend.hpp"
-#include "tensotrim/gguf.hpp"
-#include "tensotrim/imatrix.hpp"
-#include "tensotrim/profile.hpp"
-#include "tensotrim/score.hpp"
+#include "quantbyskill/backend.hpp"
+#include "quantbyskill/gguf.hpp"
+#include "quantbyskill/imatrix.hpp"
+#include "quantbyskill/profile.hpp"
+#include "quantbyskill/score.hpp"
 
 #include <gguf.h>
 #include <ggml-cpu.h>
@@ -19,17 +19,17 @@
 
 namespace {
 
-using tensotrim::GgufModel;
-using tensotrim::Tensor;
+using quantbyskill::GgufModel;
+using quantbyskill::Tensor;
 
 constexpr std::string_view usage = R"(Usage:
-  tensotrim hardware
-  tensotrim inspect MODEL.gguf
-  tensotrim validate MODEL.gguf
-  tensotrim profile MODEL.gguf [TENSOR]   # .nprof JSON Lines on stdout
-  tensotrim score MODEL.gguf TENSOR
-  tensotrim candidates MODEL.gguf IMATRIX.gguf
-  tensotrim probe MODEL.gguf TENSOR [THREADS]
+  quantbyskill hardware
+  quantbyskill inspect MODEL.gguf
+  quantbyskill validate MODEL.gguf
+  quantbyskill profile MODEL.gguf [TENSOR]   # .nprof JSON Lines on stdout
+  quantbyskill score MODEL.gguf TENSOR
+  quantbyskill candidates MODEL.gguf IMATRIX.gguf
+  quantbyskill probe MODEL.gguf TENSOR [THREADS]
 )";
 
 constexpr auto boolean(bool value) {
@@ -133,7 +133,7 @@ void inspect(const GgufModel& model) {
     std::cout << "]}\n";
 }
 
-void weights(const std::optional<tensotrim::WeightStatistics>& stats) {
+void weights(const std::optional<quantbyskill::WeightStatistics>& stats) {
     if (!stats) {
         std::cout << "null";
         return;
@@ -174,11 +174,11 @@ void profile(const GgufModel& model, std::string_view name, bool selected) {
     } else {
         std::cout << "null";
     }
-    std::cout << ",\"near_zero_threshold\":" << tensotrim::near_zero_threshold
-              << ",\"outlier_sigma\":" << tensotrim::outlier_sigma << "}\n";
+    std::cout << ",\"near_zero_threshold\":" << quantbyskill::near_zero_threshold
+              << ",\"outlier_sigma\":" << quantbyskill::outlier_sigma << "}\n";
 
     for (const auto& tensor : tensors) {
-        const auto stats = tensotrim::profile_tensor(model, tensor);
+        const auto stats = quantbyskill::profile_tensor(model, tensor);
         std::cout << "{\"record\":\"tensor\",";
         tensor_fields(tensor);
         std::cout << ",\"byte_entropy_bits\":" << stats.byte_entropy_bits << ",\"stored_exponents\":";
@@ -192,7 +192,7 @@ void profile(const GgufModel& model, std::string_view name, bool selected) {
 }
 
 void hardware() {
-    const auto cpu = tensotrim::cpu_capabilities();
+    const auto cpu = quantbyskill::cpu_capabilities();
     std::cout << "{\"sse\":" << boolean(cpu.sse) << ",\"avx\":" << boolean(cpu.avx)
               << ",\"avx2\":" << boolean(cpu.avx2) << ",\"fma\":" << boolean(cpu.fma)
               << ",\"avx_vnni\":" << boolean(cpu.avx_vnni) << ",\"avx512\":" << boolean(cpu.avx512)
@@ -213,7 +213,7 @@ int positive_integer(std::string_view argument) {
     return value;
 }
 
-void codec_scores(std::span<const tensotrim::CodecScore> scores, bool calibrated) {
+void codec_scores(std::span<const quantbyskill::CodecScore> scores, bool calibrated) {
     std::cout << '[';
     std::string_view separator;
     for (const auto& candidate : scores) {
@@ -241,7 +241,7 @@ void codec_scores(std::span<const tensotrim::CodecScore> scores, bool calibrated
 }
 
 void score(const GgufModel& model, const Tensor& tensor) {
-    const auto scores = tensotrim::score_tensor(model, tensor);
+    const auto scores = quantbyskill::score_tensor(model, tensor);
     std::cout << '{';
     tensor_fields(tensor);
     std::cout << ",\"candidates\":";
@@ -250,8 +250,8 @@ void score(const GgufModel& model, const Tensor& tensor) {
 }
 
 void candidates(const GgufModel& model, const GgufModel& imatrix) {
-    const auto energy = tensotrim::read_dense_imatrix(model, imatrix);
-    std::cout << "{\"schema\":1,\"ggml_revision\":\"" << TENSOTRIM_GGML_REVISION
+    const auto energy = quantbyskill::read_dense_imatrix(model, imatrix);
+    std::cout << "{\"schema\":1,\"ggml_revision\":\"" << QUANTBYSKILL_GGML_REVISION
               << "\",\"model_sha256\":\"" << model.sha256()
               << "\",\"imatrix_sha256\":\"" << imatrix.sha256() << "\",\"tensors\":[";
     std::string_view separator;
@@ -261,10 +261,10 @@ void candidates(const GgufModel& model, const GgufModel& imatrix) {
         const auto item = energy.find(tensor.name);
         if (item != energy.end()) {
             const auto& activation = item->second;
-            std::vector<tensotrim::CodecScore> scores;
+            std::vector<quantbyskill::CodecScore> scores;
             if (tensor.shape.front() % ggml_blck_size(GGML_TYPE_Q4_0) == 0 &&
                 std::ranges::any_of(activation.mean_square, [](float value) { return value > 0; })) {
-                scores = tensotrim::score_tensor(model, tensor, tensotrim::mixed_precision_types,
+                scores = quantbyskill::score_tensor(model, tensor, quantbyskill::mixed_precision_types,
                                                activation.mean_square);
             }
             std::cout << ",\"observations\":" << activation.observations << ",\"candidates\":";
@@ -288,11 +288,11 @@ void probe(const GgufModel& model, const Tensor& tensor, int threads) {
     for (std::size_t i = 0; i < input.size(); ++i) {
         input[i] = static_cast<float>(static_cast<int>(i % 23) - 11) / 11.0F;
     }
-    const auto reference = tensotrim::ReferenceBackend{}.matvec(model, tensor, input);
+    const auto reference = quantbyskill::ReferenceBackend{}.matvec(model, tensor, input);
     if (std::ranges::any_of(reference, [](double value) { return !std::isfinite(value); })) {
         throw std::runtime_error("matrix-vector reference returned non-finite results");
     }
-    const auto cpu = tensotrim::CpuBackend{}.matvec(model, tensor, input, threads);
+    const auto cpu = quantbyskill::CpuBackend{}.matvec(model, tensor, input, threads);
     double max_error{};
     double squared_error{};
     double squared_reference{};
@@ -352,7 +352,7 @@ int main(int argc, char** argv) {
         std::cout.flush();
         return 0;
     } catch (const std::exception& error) {
-        std::cerr << "tensotrim: " << error.what() << '\n';
+        std::cerr << "quantbyskill: " << error.what() << '\n';
         return 1;
     }
 }

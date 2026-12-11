@@ -1,4 +1,4 @@
-#include "tensotrim/gguf.hpp"
+#include "quantbyskill/gguf.hpp"
 
 #include <gguf.h>
 #include <openssl/evp.h>
@@ -15,7 +15,7 @@
 #include <limits>
 #include <stdexcept>
 
-namespace tensotrim {
+namespace quantbyskill {
 
 struct GgufModel::State {
     struct CloseFile {
@@ -203,4 +203,4 @@ void decode(ggml_type type, std::span<const std::byte> encoded, std::span<float>
     }
 }
 
-}  // namespace tensotrim
+}  // namespace quantbyskill

@@ -1,4 +1,4 @@
-# Bancs d’essai de TensoTrim
+# Bancs d’essai de QuantBySkill
 
 [English](BENCHMARKS.md) · [Méthodes et protocoles](SCIENCE.fr.md) · [Reproduction CPU](REPRODUCTION.fr.md)
 
@@ -8,7 +8,7 @@ Les trois instantanés de recherche contiennent **45 rapports de mesures**. Un r
 
 | Banc | Mesure principale | Résultat et portée |
 | --- | --- | --- |
-| TensoTrim 0.1.0, SmolLM2-135M, WikiText-2 | Compilation générique, tests de lecture GGUF, solveur et compression de bout en bout | 2 tests CTest et 23 tests Python. Les trois modes retiennent la référence calibrée à **105 999 904 octets** sous 106 Mo. L’export exact donne **105 453 856 octets** et le plafond d’un octet est rejeté. |
+| QuantBySkill 0.1.0, SmolLM2-135M, WikiText-2 | Compilation générique, tests de lecture GGUF, solveur et compression de bout en bout | 2 tests CTest et 23 tests Python. Les trois modes retiennent la référence calibrée à **105 999 904 octets** sous 106 Mo. L’export exact donne **105 453 856 octets** et le plafond d’un octet est rejeté. |
 | SmolLM2-135M, méthodes natives CPU | Q4_0 et Q4_K_M avec et sans iMatrix, puis cible d’octets llama.cpp | Au budget exact de **105 453 856 octets**, la KL est de **0,035557** pour Q4_K_M calibré et de **0,023384** pour la sélection automatique llama.cpp. Ce résultat appartient au témoin natif. |
 | SmolLM2-135M, allocation par tenseur | Proxy d’erreur des poids et proxy pondéré par les activations, à budget constant | Sur la réserve test, KL de **0,025846** avec le proxy poids, contre **0,035557** pour Q4_K_M calibré et **0,023384** pour le témoin natif automatique. Le classement change selon la référence. |
 | SmolLM2-360M et OPT-125M, compensation | GPTQ face à l’arrondi simple (RTN), avec référence GGUF calibrée | Sur SmolLM2-360M, GPTQ réduit la KL de **26,7 %** face à RTN à un octet près. Le GGUF calibré reste devant dans cette comparaison locale. |

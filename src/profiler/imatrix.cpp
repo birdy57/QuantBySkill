@@ -1,11 +1,11 @@
-#include "tensotrim/imatrix.hpp"
+#include "quantbyskill/imatrix.hpp"
 
 #include <gguf.h>
 
 #include <cmath>
 #include <stdexcept>
 
-namespace tensotrim {
+namespace quantbyskill {
 
 std::unordered_map<std::string, ActivationEnergy> read_dense_imatrix(
     const GgufModel& model, const GgufModel& imatrix) {
@@ -54,4 +54,4 @@ std::unordered_map<std::string, ActivationEnergy> read_dense_imatrix(
     return result;
 }
 
-}  // namespace tensotrim
+}  // namespace quantbyskill

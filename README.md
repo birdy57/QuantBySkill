@@ -1,8 +1,8 @@
-# TensoTrim
+# QuantBySkill
 
 [Français](README.fr.md) · [Benchmark catalog](docs/BENCHMARKS.md) · [Scientific documentation](docs/SCIENCE.md) · [Reproduction guide](docs/REPRODUCTION.md)
 
-**Adaptive GGUF compression with selective capability preservation.** TensoTrim searches for a quantized model within a file-size budget. Supply examples from a domain to prioritize capabilities the model already has, such as medical knowledge, technical reading or tool use. The compressor changes quantization and precision allocation without fine-tuning the original weights.
+**Adaptive GGUF compression with selective capability preservation.** QuantBySkill searches for a quantized model within a file-size budget. Supply examples from a domain to prioritize capabilities the model already has, such as medical knowledge, technical reading or tool use. The compressor changes quantization and precision allocation without fine-tuning the original weights.
 
 ## Tests and results
 
@@ -73,4 +73,4 @@ Use `--mode hybrid` with the same files and, optionally, `--domain-weight 0.6` t
 
 The output directory contains `model.gguf`, `report.json`, candidate measurements and logs. A 5,000,000,000-byte budget is a **5 GB file ceiling**. Actual service VRAM also includes the KV cache and inference buffers. To request an exact file size with an existing calibration and baseline, use `benchmarks/select_precision.py` with `--budget-bytes N --exact-budget`. The chosen codecs and tensor alignment determine which sizes are reachable. [Exact sizing and validation](docs/REPRODUCTION.md#exact-size-and-failure-tests)
 
-TensoTrim source and documentation are available under [GPL-3.0-only](LICENSE). See [third-party notices and data provenance](THIRD_PARTY.md) and the [reference registry](research/bibliography/references.json).
+QuantBySkill source and documentation are available under [GPL-3.0-only](LICENSE). See [third-party notices and data provenance](THIRD_PARTY.md) and the [reference registry](research/bibliography/references.json).

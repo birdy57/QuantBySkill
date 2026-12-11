@@ -1,10 +1,10 @@
-# Documentation scientifique de TensoTrim
+# Documentation scientifique de QuantBySkill
 
 [English version](SCIENCE.md) · [Catalogue des bancs](BENCHMARKS.fr.md) · [Reproduction CPU](REPRODUCTION.fr.md) · [Références primaires](../research/bibliography/references.json)
 
 ## Préservation sélective des compétences
 
-TensoTrim cherche comment employer un budget de quantification fixe pour préserver des capacités déjà acquises par un modèle préentraîné. Des exemples de calibration caractérisent l’usage visé. L’allocateur peut consacrer des représentations plus coûteuses à certains tenseurs et réduire la précision ailleurs. Le GGUF obtenu est vérifié en octets sérialisés, en métadonnées et en types de tenseurs. Les poids d’origine restent figés. Le compresseur de cette version utilise les formats existants de GGML et l’inférence llama.cpp.
+QuantBySkill cherche comment employer un budget de quantification fixe pour préserver des capacités déjà acquises par un modèle préentraîné. Des exemples de calibration caractérisent l’usage visé. L’allocateur peut consacrer des représentations plus coûteuses à certains tenseurs et réduire la précision ailleurs. Le GGUF obtenu est vérifié en octets sérialisés, en métadonnées et en types de tenseurs. Les poids d’origine restent figés. Le compresseur de cette version utilise les formats existants de GGML et l’inférence llama.cpp.
 
 Le pipeline public construit une iMatrix à partir de textes représentatifs, compare des recettes natives et propose des précisions mixtes par tenseur selon l’erreur des poids ou un score pondéré par les activations. Le mode universel utilise un corpus général. Le mode spécialisé utilise un corpus métier et classe les recettes selon leur fidélité sur le domaine. Le mode hybride mélange les statistiques de calibration et pondère les deux objectifs de fidélité. Une réserve séparée compare le candidat à la référence native calibrée. Le pipeline peut conserver cette référence. Les profils par couche ou projection issus de tâches opérationnelles et les recettes historiques ci-dessous ont été évalués par des scripts de recherche séparés.
 
@@ -19,7 +19,7 @@ La recherche mesure séparément l’erreur de reconstruction, l’erreur d’op
 
 ### Jalon 02 — Connaissances médicales et frontière de stockage IQ4_XS
 
-- **Qwen3-14B médical.** Sur 799 questions inédites dans TensoTrim en français et en anglais, dont 319 FR et 480 EN, chaque question est évaluée dans deux ordres de réponses. La calibration médicale combinée à l’allocation différentielle fait passer le score équilibré de **51,25 % à 60,65 %**, soit **9,40 points**, IC à 95 % **[6,90 à 11,93]**. Les fichiers occupent **4 691 589 344 octets** et utilisent **4 964 Mio** sur RTX 4090. L’ablation donne **+6,89 points** pour la calibration seule et **+2,51 points** en ajoutant l’allocation après calibration. Les critères de compétences générales restent ouverts. Le banc mesure la réponse à des questions selon un protocole fixé. Une validation clinique exigerait des preuves distinctes.
+- **Qwen3-14B médical.** Sur 799 questions inédites dans QuantBySkill en français et en anglais, dont 319 FR et 480 EN, chaque question est évaluée dans deux ordres de réponses. La calibration médicale combinée à l’allocation différentielle fait passer le score équilibré de **51,25 % à 60,65 %**, soit **9,40 points**, IC à 95 % **[6,90 à 11,93]**. Les fichiers occupent **4 691 589 344 octets** et utilisent **4 964 Mio** sur RTX 4090. L’ablation donne **+6,89 points** pour la calibration seule et **+2,51 points** en ajoutant l’allocation après calibration. Les critères de compétences générales restent ouverts. Le banc mesure la réponse à des questions selon un protocole fixé. Une validation clinique exigerait des preuves distinctes.
 - **IQ4_XS T.** Sur Qwen3-1.7B, le candidat passe de **974 200 864** à **920 436 768 octets** face à IQ4_NL, soit **5,52 % de stockage économisé**. L’économie vient de la représentation plus compacte. L’ajustement court des échelles et indices vise séparément la fidélité. Le prefill et certains tests fonctionnels empêchent la qualification. Les transferts vers de plus grands modèles rencontrent leurs propres limites de perplexité, de raisonnement ou de débit. Ces candidats décrivent une frontière de stockage.
 
 ### G20 et campagne des décisions conditionnelles
@@ -36,7 +36,7 @@ La comparaison porte sur 64 tickets synthétiques en français, répartis en 16 
 | --- | ---: | ---: | ---: | ---: | ---: |
 | BF16 d’origine OVH | 24/32 | 21/32 | **45/64** | 13 594 188 096 | 13 176 Mio |
 | Q8_0 safe2 officiel OVH | 19/32 | 21/32 | 40/64 | 6 876 038 592 | 6 984 Mio |
-| Q4 mixte de recherche TensoTrim | 22/32 | 23/32 | **45/64** | 4 652 688 064 | 5 386 Mio |
+| Q4 mixte de recherche QuantBySkill | 22/32 | 23/32 | **45/64** | 4 652 688 064 | 5 386 Mio |
 
 Le Q4 part des poids BF16 officiels et utilise une matrice d’importance généraliste en français et en anglais. La recette prend Q4_K_M comme base, avec les projections montantes des experts en IQ4_NL, la sortie en Q4_K et certaines projections en BF16. La recette safe2 officielle part également du BF16. [GGUF officiels d’OVH](https://huggingface.co/OVHaiLLM/Olala-v1.0-mini-7A1B-GGUF) · [Guide de quantification d’OVH](https://github.com/OVHai-LLM/llama.cpp/blob/7c8d1e7d9b1fa76ec29b5cbe11db19c360a6007a/docs/olala.md)
 
@@ -48,7 +48,7 @@ La comparaison à trois modèles provient du dépôt de recherche au commit `02b
 
 ## Antériorités
 
-| Travaux | Lien avec TensoTrim |
+| Travaux | Lien avec QuantBySkill |
 | --- | --- |
 | [GGML et llama.cpp](https://github.com/ggml-org/llama.cpp) | Fournissent les codecs GGUF, les outils de calibration et les noyaux d’inférence. Le GGML intégré et l’exécutable de comparaison ont des révisions distinctes. |
 | [GPTQ](https://arxiv.org/abs/2210.17323) et [AWQ](https://arxiv.org/abs/2306.00978) | Établissent des méthodes de quantification post-entraînement et sensible aux activations. Le pipeline public classe des candidats avec un proxy diagonal local des activations. |

@@ -1,11 +1,11 @@
 #pragma once
 
-#include "tensotrim/gguf.hpp"
+#include "quantbyskill/gguf.hpp"
 
 #include <array>
 #include <optional>
 
-namespace tensotrim {
+namespace quantbyskill {
 
 struct CodecScore {
     ggml_type type;
@@ -28,4 +28,4 @@ std::vector<CodecScore> score_tensor(const GgufModel& model, const Tensor& tenso
                                     std::span<const ggml_type> types = standard_score_types,
                                     std::span<const float> importance = {});
 
-}  // namespace tensotrim
+}  // namespace quantbyskill

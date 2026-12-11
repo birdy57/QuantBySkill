@@ -3,13 +3,13 @@ set -euo pipefail
 
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 out=$(realpath -m "${1:-"$root/results/smollm2-release"}")
-python_demo=${TENSOTRIM_PYTHON:-"$root/.venv/bin/python"}
-threads=${TENSOTRIM_THREADS:-4}
+python_demo=${QUANTBYSKILL_PYTHON:-"$root/.venv/bin/python"}
+threads=${QUANTBYSKILL_THREADS:-4}
 cd "$root"
 bin="$root/build/llama-cpu/bin"
-tensotrim="$root/build/native/tensotrim"
+quantbyskill="$root/build/native/quantbyskill"
 model="$root/models/smollm2-135m/smollm2-135m-bf16.gguf"
-corpus="$root/corpora/wikitext-2-raw-v1/tensotrim-demo"
+corpus="$root/corpora/wikitext-2-raw-v1/quantbyskill-demo"
 budget=106000000
 
 mkdir -p -- "$(dirname -- "$out")"
@@ -18,7 +18,7 @@ common=(
     --calibration "$corpus/general/calibration.txt"
     --selection "$corpus/general/selection.txt"
     --holdout "$corpus/general/holdout.txt"
-    --bin "$bin" --tensotrim "$tensotrim" --context 128
+    --bin "$bin" --quantbyskill "$quantbyskill" --context 128
     --calibration-windows 8 --windows 8 --threads "$threads" --presets Q4_K_M
 )
 for mode in universal specialized hybrid; do
@@ -28,7 +28,7 @@ for mode in universal specialized hybrid; do
     fi
     "$python_demo" benchmarks/compress_llm.py "$model" "$out/$mode" \
         --max-bytes "$budget" "${common[@]}" "${options[@]}"
-    "$tensotrim" validate "$out/$mode/model.gguf" > "$out/$mode/release-validate.json"
+    "$quantbyskill" validate "$out/$mode/model.gguf" > "$out/$mode/release-validate.json"
 done
 
 universal="$out/universal"
@@ -39,7 +39,7 @@ exact=$(stat -c '%s' "$baseline")
     "$universal/imatrix.gguf" "$baseline" "$out/exact.gguf" \
     --quantizer "$bin/llama-quantize" --log "$out/exact-export.log" \
     --budget-bytes "$exact" --exact-budget --threads "$threads" > "$out/exact-plan.json"
-"$tensotrim" validate "$out/exact.gguf" > "$out/exact-validate.json"
+"$quantbyskill" validate "$out/exact.gguf" > "$out/exact-validate.json"
 
 if "$python_demo" benchmarks/compress_llm.py "$model" "$out/impossible" \
         --max-bytes 1 "${common[@]}" > "$out/impossible.log" 2>&1; then
