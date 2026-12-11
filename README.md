@@ -4,6 +4,23 @@
 
 **Adaptive GGUF compression with selective capability preservation.** TensoTrim searches for a quantized model within a file-size budget. Supply examples from a domain to prioritize capabilities the model already has, such as medical knowledge, technical reading or tool use. The compressor changes quantization and precision allocation without fine-tuning the original weights.
 
+## Tests and results
+
+**Release validation on CPU.** The 2 CTest checks and 23 Python tests passed. On SmolLM2-135M, all three modes produced a validated GGUF under the **106 MB** ceiling and retained the calibrated llama.cpp reference. The advanced solver also exported a GGUF at exactly **105,453,856 bytes**. The compressor rejected an impossible one-byte ceiling. [Reproduce the CPU tests](docs/REPRODUCTION.md#run-and-read-the-comparison)
+
+### Research benchmarks
+
+| Evaluation | Result against the reference | Conditions and limits |
+| --- | --- | --- |
+| **Tool use on Qwen3-14B** | **191/192 MCP tasks vs 180/192**, a gain of **5.73 points** (95% CI **[2.60, 9.38]**) | Same GGUF size and VRAM. Later tests on unknown tool families did not establish generalization. |
+| **Medical knowledge on Qwen3-14B** | **60.65% vs 51.25%** on 799 bilingual questions, a gain of **9.40 points** (95% CI **[6.90, 11.93]**) | Same GGUF size and VRAM. General capability criteria remained open. |
+| **G20 targeted tool use on Qwen3-14B** | **198/240 vs 146/240** strict successes against native G20 | Same GGUF size. The targeted recipe used 158 MiB more VRAM and failed the authorization gate with 17 trajectories containing a forbidden proposal. |
+| **Universal Qwen3-1.7B Q8_0** | **17.2% lower KL on English C4** and **16.7% lower on French Wikipedia** | Same GGUF size and calibration effort as the local reference. Perplexity non-inferiority was not established. |
+
+The task results above use research recipes. The public domain modes use corpus-guided calibration and mixed precision, with a separate confirmation corpus. [Scientific protocols, evidence and limits](docs/SCIENCE.md)
+
+## How compression works
+
 The command validates candidate GGUF files and measures their logits against the full-precision model. It compares with calibrated llama.cpp candidates and retains the calibrated reference when a challenger misses the confirmation criteria.
 
 | Mode | How it selects a recipe |
@@ -50,12 +67,5 @@ For a technical support domain, add the following options and choose a fresh out
 Use `--mode hybrid` with the same files and, optionally, `--domain-weight 0.6` to change the weight used for ranking. Evaluate the selected model on the tasks that matter to your application. The domain name is a label, and the supplied data drives the selection.
 
 The output directory contains `model.gguf`, `report.json`, candidate measurements and logs. A 5,000,000,000-byte budget is a **5 GB file ceiling**. Actual service VRAM also includes the KV cache and inference buffers. To request an exact file size with an existing calibration and baseline, use `benchmarks/select_precision.py` with `--budget-bytes N --exact-budget`. The chosen codecs and tensor alignment determine which sizes are reachable. [Exact sizing and validation](docs/REPRODUCTION.md#exact-size-and-failure-tests)
-
-## Research evidence
-
-- **Tool use.** A task-aware Qwen3-14B completed **191/192 MCP tasks**, up from **180/192** for its calibrated general-purpose reference at the same file size and VRAM.
-- **Medical knowledge.** On a bilingual panel of 799 questions, Qwen3-14B gained **9.40 percentage points** at equal file size and VRAM with domain calibration and differential bit allocation.
-
-These results used research recipes on specific panels. The public domain modes use corpus-guided calibration and mixed precision. The scientific documentation covers the task-specific allocations, subsequent tests, transfer failures and cases where lower VRAM coincided with fewer completed operations. [Methods, results and limits](docs/SCIENCE.md)
 
 TensoTrim source and documentation are available under [GPL-3.0-only](LICENSE). See [third-party notices and data provenance](THIRD_PARTY.md) and the [reference registry](research/bibliography/references.json).

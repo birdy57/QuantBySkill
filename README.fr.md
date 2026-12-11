@@ -4,6 +4,23 @@
 
 **Compression GGUF adaptative avec préservation sélective des compétences.** TensoTrim recherche un modèle quantifié sous un plafond d’octets. Fournis des exemples d’un domaine pour privilégier des capacités déjà acquises par le modèle, comme les connaissances médicales, la lecture technique ou l’utilisation d’outils. Le compresseur ajuste la quantification et la répartition des bits, sans fine-tuning des poids d’origine.
 
+## Tests et résultats
+
+**Validation de la version sur CPU.** Les 2 tests CTest et les 23 tests Python passent. Sur SmolLM2-135M, les trois modes ont produit un GGUF valide sous le plafond de **106 Mo** et ont retenu la référence calibrée de llama.cpp. Le solveur avancé a aussi exporté un GGUF à exactement **105 453 856 octets**. Le compresseur a rejeté un plafond impossible d’un octet. [Reproduire les tests CPU](docs/REPRODUCTION.fr.md#lancer-et-lire-la-comparaison)
+
+### Bancs de recherche
+
+| Évaluation | Résultat face à la référence | Conditions et limites |
+| --- | --- | --- |
+| **Utilisation d’outils sur Qwen3-14B** | **191/192 tâches MCP contre 180/192**, soit **+5,73 points** (IC à 95 % **[2,60 à 9,38]**) | Même taille GGUF et même VRAM. Les tests ultérieurs n’ont pas établi la généralisation à des familles d’outils inconnues. |
+| **Connaissances médicales sur Qwen3-14B** | **60,65 % contre 51,25 %** sur 799 questions bilingues, soit **+9,40 points** (IC à 95 % **[6,90 à 11,93]**) | Même taille GGUF et même VRAM. Les critères de compétences générales restaient ouverts. |
+| **Utilisation d’outils avec Qwen3-14B G20 ciblé** | **198/240 contre 146/240** réussites strictes face à G20 natif | Même taille GGUF. Le ciblé consomme 158 Mio de VRAM de plus et échoue au garde-fou d’autorisation avec 17 trajectoires comportant une proposition interdite. |
+| **Qwen3-1.7B Q8_0 universel** | **−17,2 % de KL sur C4 anglais** et **−16,7 % sur Wikipédia français** | Même taille GGUF et même effort de calibration que la référence locale. La non-infériorité de perplexité reste indémontrée. |
+
+Les résultats sur tâches ci-dessus utilisent des recettes de recherche. Les modes métier publics utilisent la calibration guidée par corpus et la précision mixte, avec un corpus distinct pour la confirmation. [Protocoles, résultats et limites](docs/SCIENCE.fr.md)
+
+## Fonctionnement de la compression
+
 La commande valide les fichiers GGUF candidats et compare leurs logits à ceux du modèle de pleine précision. Elle les mesure face à des candidats calibrés par llama.cpp et conserve la référence calibrée quand une autre recette échoue aux critères de confirmation.
 
 | Mode | Politique de sélection |
@@ -50,12 +67,5 @@ Pour privilégier l’assistance technique, ajoute les options ci-dessous en cho
 Pour équilibrer fidélité générale et métier, utilise `--mode hybrid` avec les mêmes fichiers et, au besoin, `--domain-weight 0.6` pour ajuster le poids du classement. Évalue ensuite le modèle sur les tâches visées. Le nom du domaine sert d’étiquette et les données fournies orientent la sélection.
 
 Le répertoire de sortie contient `model.gguf`, `report.json`, les mesures des candidats et les journaux. Un budget de 5 000 000 000 octets fixe un **plafond de 5 Go sur le fichier**. La VRAM du service comprend aussi le cache KV et les tampons d’inférence. Avec une calibration et un GGUF de référence déjà obtenus, `benchmarks/select_precision.py` accepte `--budget-bytes N --exact-budget`. Les codecs et l’alignement des tenseurs déterminent les tailles réalisables. [Taille exacte et validation](docs/REPRODUCTION.fr.md#taille-exacte)
-
-## Résultats de recherche
-
-- **Utilisation d’outils.** Un Qwen3-14B orienté outils réussit **191/192 tâches MCP**, contre **180/192** pour sa référence généraliste calibrée, à taille et VRAM identiques.
-- **Connaissances médicales.** Sur 799 questions bilingues, Qwen3-14B gagne **9,40 points** à taille et VRAM identiques avec calibration médicale et allocation différentielle.
-
-Ces résultats proviennent de recettes de recherche évaluées sur des panneaux précis. Les modes métier publics utilisent la calibration guidée par corpus et la précision mixte. La documentation scientifique détaille les allocations fondées sur les tâches, les confirmations suivantes, les échecs de transfert et les cas où l’économie de VRAM s’accompagne d’une baisse des opérations réussies. [Méthodes, résultats et limites](docs/SCIENCE.fr.md)
 
 Le code et la documentation TensoTrim sont sous [GPL-3.0-only](LICENSE). Voir les [notices tierces et la provenance des données](THIRD_PARTY.md) ainsi que le [registre des références](research/bibliography/references.json).
